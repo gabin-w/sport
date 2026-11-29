@@ -34,7 +34,22 @@
     .round-control { display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 4px 10px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.85rem; font-weight: 700; }
     .round-btn { background: var(--card-light); border: none; color: #fff; width: 26px; height: 26px; border-radius: 6px; font-weight: bold; cursor: pointer; }
     .ex-name { font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; color: #fff; }
-    .ex-target { font-size: 1.05rem; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+    .ex-target { font-size: 1.05rem; font-weight: 700; color: var(--green); margin-bottom: 12px; }
+
+    /* Visual Stage (SVG + Video Button) */
+    .visual-box { background: #0b101b; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 12px; position: relative; }
+    .visual-box svg { width: 100%; height: 145px; display: block; }
+    .visual-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .visual-caption { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .btn-video { display: inline-flex; align-items: center; gap: 5px; background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 5px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; text-decoration: none; }
+    .btn-video:active { opacity: 0.75; }
+
+    @keyframes pulseMove {
+      0%, 100% { transform: translateY(0px); opacity: 0.95; }
+      50% { transform: translateY(4px); opacity: 0.55; }
+    }
+    .anim-arrow { animation: pulseMove 1.6s infinite ease-in-out; }
+
     .ex-tip { font-size: 0.88rem; color: var(--muted); background: rgba(0,0,0,0.25); padding: 10px 12px; border-radius: 10px; border-left: 3px solid var(--blue); margin-bottom: 16px; }
 
     .timer-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 14px; }
@@ -130,6 +145,16 @@
 
         <div class="ex-name" id="ex-name">Pompes tempo lent</div>
         <div class="ex-target" id="ex-target">12 à 15 répétitions</div>
+
+        <!-- ZONE VISUELLE : SCHEMA ANIME + LIEN VIDEO -->
+        <div class="visual-box">
+          <div id="ex-svg"></div>
+          <div class="visual-footer">
+            <span class="visual-caption" id="ex-caption">Position sur tapis</span>
+            <a id="ex-video-link" class="btn-video" href="#" target="_blank" rel="noopener noreferrer">🎥 Vidéo démo</a>
+          </div>
+        </div>
+
         <div class="ex-tip" id="ex-tip">3 sec à la descente, 1 sec en bas, poussée explosive.</div>
 
         <div class="timer-panel">
@@ -234,75 +259,251 @@
 
   <script>
     (function() {
+      const MAT = '<rect x="15" y="122" width="290" height="8" rx="4" fill="#1e293b" stroke="#334155" stroke-width="1"/>';
+
+      const SVGS = {
+        pushup_tempo: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="245" cy="72" r="11" fill="#3b82f6"/>' +
+          '<line x1="234" y1="78" x2="145" y2="96" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<line x1="145" y1="96" x2="55" y2="116" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<polyline points="222,82 212,102 225,120" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<g class="anim-arrow"><line x1="185" y1="45" x2="185" y2="75" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><polyline points="178,68 185,77 192,68" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><text x="195" y="64" fill="#f59e0b" font-size="11" font-weight="bold">3 sec</text></g>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Dos droit • Coudes à 45° • Descente lente</text></svg>',
+
+        pushup_pike: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="222" cy="82" r="10" fill="#3b82f6"/>' +
+          '<polyline points="235,120 225,92 160,34 80,120" fill="none" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<circle cx="160" cy="34" r="6" fill="#10b981"/>' +
+          '<g class="anim-arrow"><line x1="205" y1="75" x2="215" y2="105" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><polyline points="207,100 216,107 220,97" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/></g>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Bassin haut en V • Tête vers le tapis (Haut des pecs)</text></svg>',
+
+        pushup_close: '<svg viewBox="0 0 320 140">' + MAT +
+          '<text x="20" y="22" fill="#94a3b8" font-size="11">Vue de face/dessus : mains rapprochées sous la poitrine</text>' +
+          '<rect x="115" y="42" width="90" height="42" rx="14" fill="none" stroke="#f1f5f9" stroke-width="4"/>' +
+          '<circle cx="160" cy="32" r="10" fill="#3b82f6"/>' +
+          '<polyline points="115,52 95,75 142,88" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>' +
+          '<polyline points="205,52 225,75 178,88" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>' +
+          '<polygon points="160,78 148,90 160,102 172,90" fill="none" stroke="#f59e0b" stroke-width="2.5"/>' +
+          '<text x="112" y="116" fill="#10b981" font-size="11" font-weight="bold">Coudes proches du corps</text></svg>',
+
+        plank_high: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="250" cy="64" r="11" fill="#3b82f6"/>' +
+          '<line x1="238" y1="70" x2="55" y2="115" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<line x1="232" y1="72" x2="232" y2="120" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>' +
+          '<line x1="120" y1="88" x2="180" y2="74" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3"/>' +
+          '<text x="125" y="65" fill="#f59e0b" font-size="11" font-weight="bold">Abdos + Fessiers contractés</text>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Épaules alignées au-dessus des poignets</text></svg>',
+
+        reverse_crunch: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="65" cy="110" r="10" fill="#3b82f6"/>' +
+          '<path d="M 76 114 L 155 114 Q 175 112 182 92" fill="none" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<polyline points="182,92 162,62 195,55" fill="none" stroke="#10b981" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<g class="anim-arrow"><path d="M 195 102 Q 185 80 165 76" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><polyline points="172,71 163,76 170,83" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/></g>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Lombaires collées au tapis • Enroule le bassin vers le haut</text></svg>',
+
+        hollow_body: '<svg viewBox="0 0 320 140">' + MAT +
+          '<path d="M 55 82 Q 155 126 265 86" fill="none" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<circle cx="95" cy="95" r="10" fill="#3b82f6"/>' +
+          '<line x1="130" y1="115" x2="180" y2="115" stroke="#10b981" stroke-width="4"/>' +
+          '<text x="115" y="102" fill="#10b981" font-size="11" font-weight="bold">Bas du dos plaqué</text>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Position banane : bras et jambes à 15 cm du sol</text></svg>',
+
+        prone_ytw: '<svg viewBox="0 0 320 140">' + MAT +
+          '<text x="20" y="22" fill="#94a3b8" font-size="11">Allongé sur le ventre : enchaîne les lettres Y, T et W</text>' +
+          '<g transform="translate(55,40)"><line x1="20" y1="55" x2="20" y2="30" stroke="#f1f5f9" stroke-width="5"/><polyline points="4,10 20,30 36,10" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/><text x="14" y="74" fill="#10b981" font-size="13" font-weight="bold">Y</text></g>' +
+          '<g transform="translate(140,40)"><line x1="20" y1="55" x2="20" y2="28" stroke="#f1f5f9" stroke-width="5"/><line x1="0" y1="28" x2="40" y2="28" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/><text x="15" y="74" fill="#3b82f6" font-size="13" font-weight="bold">T</text></g>' +
+          '<g transform="translate(225,40)"><line x1="20" y1="55" x2="20" y2="28" stroke="#f1f5f9" stroke-width="5"/><polyline points="2,14 10,36 20,28 30,36 38,14" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="13" y="74" fill="#f59e0b" font-size="13" font-weight="bold">W</text></g>' +
+          '</svg>',
+
+        vacuum: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="235" cy="65" r="10" fill="#3b82f6"/>' +
+          '<polyline points="222,72 222,120" fill="none" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round"/>' +
+          '<polyline points="120,74 120,120 85,120" fill="none" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M 222 72 Q 170 62 120 74" fill="none" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>' +
+          '<g class="anim-arrow"><line x1="170" y1="106" x2="170" y2="76" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><polyline points="163,83 170,74 177,83" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/></g>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Expire à fond puis aspire le nombril vers la colonne (15s)</text></svg>',
+
+        pushup_archer: '<svg viewBox="0 0 320 140">' + MAT +
+          '<text x="20" y="22" fill="#94a3b8" font-size="11">Mains très larges : 1 bras fléchit, l’autre reste tendu</text>' +
+          '<circle cx="125" cy="58" r="10" fill="#3b82f6"/>' +
+          '<polyline points="112,72 95,95 105,120" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="142" y1="72" x2="245" y2="120" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round"/>' +
+          '<line x1="112" y1="72" x2="142" y2="72" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<text x="55" y="45" fill="#10b981" font-size="11" font-weight="bold">Poids ici</text></svg>',
+
+        pushup_wide: '<svg viewBox="0 0 320 140">' + MAT +
+          '<text x="20" y="22" fill="#94a3b8" font-size="11">Mains plus larges que les épaules • Étirement max des pecs</text>' +
+          '<circle cx="160" cy="54" r="10" fill="#3b82f6"/>' +
+          '<line x1="130" y1="70" x2="190" y2="70" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<polyline points="130,70 85,92 75,120" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<polyline points="190,70 235,92 245,120" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="75" y1="112" x2="245" y2="112" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/></svg>',
+
+        pushup_classic: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="245" cy="68" r="11" fill="#3b82f6"/>' +
+          '<line x1="234" y1="74" x2="55" y2="116" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<line x1="226" y1="76" x2="226" y2="120" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>' +
+          '<g class="anim-arrow"><line x1="190" y1="44" x2="190" y2="70" stroke="#f59e0b" stroke-width="3"/><polyline points="184,50 190,42 196,50" fill="none" stroke="#f59e0b" stroke-width="3"/><polyline points="184,64 190,72 196,64" fill="none" stroke="#f59e0b" stroke-width="3"/></g>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Amplitude complète : poitrine frôle le tapis</text></svg>',
+
+        plank_side: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="235" cy="54" r="10" fill="#3b82f6"/>' +
+          '<line x1="224" y1="62" x2="65" y2="116" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<polyline points="215,66 215,118 242,118" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<g class="anim-arrow"><line x1="150" y1="115" x2="150" y2="92" stroke="#f59e0b" stroke-width="3"/><polyline points="144,98 150,90 156,98" fill="none" stroke="#f59e0b" stroke-width="3"/></g>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Appui sur avant-bras • Garde la hanche bien haute</text></svg>',
+
+        squat: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="172" cy="48" r="10" fill="#3b82f6"/>' +
+          '<polyline points="166,58 140,92 182,92 175,120" fill="none" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="164" y1="64" x2="212" y2="64" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Hanches sous les genoux • Dos droit • Talons au sol</text></svg>',
+
+        lunge: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="165" cy="40" r="10" fill="#3b82f6"/>' +
+          '<line x1="165" y1="50" x2="165" y2="85" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<polyline points="165,85 212,85 212,120" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<polyline points="165,85 122,114 95,114" fill="none" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Buste vertical • Genou arrière frôle le tapis (angle 90°)</text></svg>',
+
+        mountain_climber: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="245" cy="64" r="10" fill="#3b82f6"/>' +
+          '<line x1="234" y1="70" x2="135" y2="92" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<line x1="226" y1="72" x2="226" y2="120" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round"/>' +
+          '<line x1="135" y1="92" x2="55" y2="116" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>' +
+          '<polyline points="135,92 185,104 165,116" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<g class="anim-arrow"><line x1="165" y1="96" x2="195" y2="90" stroke="#f59e0b" stroke-width="3"/><polyline points="189,85 197,90 191,96" fill="none" stroke="#f59e0b" stroke-width="3"/></g>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Ramène lentement le genou vers la poitrine sans lever les fesses</text></svg>',
+
+        glute_bridge: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="65" cy="110" r="10" fill="#3b82f6"/>' +
+          '<line x1="76" y1="114" x2="178" y2="74" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<line x1="178" y1="74" x2="205" y2="120" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>' +
+          '<g class="anim-arrow"><line x1="165" y1="112" x2="165" y2="85" stroke="#f59e0b" stroke-width="3"/><polyline points="159,91 165,83 171,91" fill="none" stroke="#f59e0b" stroke-width="3"/></g>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Pousse dans les talons • Alignement épaules-hanches-genoux</text></svg>',
+
+        bicycle_crunch: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="88" cy="88" r="10" fill="#3b82f6"/>' +
+          '<path d="M 96 96 Q 130 115 162 112" fill="none" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<polyline points="162,112 135,76 165,72" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="162" y1="112" x2="245" y2="96" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>' +
+          '<polyline points="92,82 115,66 135,76" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Épaule vers genou opposé • Autre jambe tendue basse</text></svg>',
+
+        superman_pull: '<svg viewBox="0 0 320 140">' + MAT +
+          '<path d="M 65 92 Q 160 122 250 86" fill="none" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<circle cx="255" cy="78" r="10" fill="#3b82f6"/>' +
+          '<polyline points="235,88 205,74 185,88" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<g class="anim-arrow"><line x1="230" y1="62" x2="195" y2="62" stroke="#f59e0b" stroke-width="3"/><polyline points="202,56 193,62 202,68" fill="none" stroke="#f59e0b" stroke-width="3"/></g>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Buste décollé • Tire les coudes vers les côtes</text></svg>',
+
+        bird_dog: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="212" cy="64" r="10" fill="#3b82f6"/>' +
+          '<line x1="130" y1="74" x2="202" y2="74" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<line x1="196" y1="74" x2="196" y2="120" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>' +
+          '<polyline points="130,74 130,120 102,120" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="202" y1="72" x2="275" y2="66" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>' +
+          '<line x1="130" y1="74" x2="55" y2="70" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Bras et jambe opposés alignés • Pause 2 sec en haut</text></svg>',
+
+        plank_rkc: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="250" cy="80" r="10" fill="#3b82f6"/>' +
+          '<line x1="238" y1="86" x2="55" y2="116" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<polyline points="228,88 228,118 255,118" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="115" y="76" fill="#f59e0b" font-size="11" font-weight="bold">Contraction 100% (Abdos+Fessiers+Cuisses)</text>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Planche sur avant-bras • Rétroversion du bassin</text></svg>',
+
+        stretch_pec: '<svg viewBox="0 0 320 140">' + MAT +
+          '<text x="20" y="22" fill="#94a3b8" font-size="11">Allongé sur le ventre, bras en croix à 90°, pivote le buste</text>' +
+          '<circle cx="160" cy="44" r="10" fill="#3b82f6"/>' +
+          '<rect x="142" y="58" width="36" height="54" rx="10" fill="none" stroke="#f1f5f9" stroke-width="5"/>' +
+          '<line x1="142" y1="68" x2="72" y2="68" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>' +
+          '<g class="anim-arrow"><path d="M 185 75 Q 208 65 202 45" fill="none" stroke="#f59e0b" stroke-width="3"/><polyline points="196,50 202,43 208,50" fill="none" stroke="#f59e0b" stroke-width="3"/></g></svg>',
+
+        stretch_cobra: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="235" cy="42" r="10" fill="#3b82f6"/>' +
+          '<path d="M 55 116 L 155 116 Q 205 114 228 54" fill="none" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<line x1="220" y1="66" x2="220" y2="120" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">Bassin collé au tapis • Ouvre la poitrine et étire les abdos</text></svg>',
+
+        mobility_wrist: '<svg viewBox="0 0 320 140">' + MAT +
+          '<circle cx="212" cy="58" r="10" fill="#3b82f6"/>' +
+          '<line x1="130" y1="74" x2="202" y2="74" stroke="#f1f5f9" stroke-width="7" stroke-linecap="round"/>' +
+          '<line x1="198" y1="74" x2="198" y2="120" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>' +
+          '<polyline points="130,74 130,120 98,120" fill="none" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round"/>' +
+          '<g class="anim-arrow"><path d="M 182 104 Q 198 92 214 104" fill="none" stroke="#f59e0b" stroke-width="3"/><polyline points="208,105 215,105 213,98" fill="none" stroke="#f59e0b" stroke-width="3"/></g>' +
+          '<text x="20" y="24" fill="#94a3b8" font-size="11">À quatre pattes : rotations douces au-dessus des poignets</text></svg>'
+      };
+
       const PROGRAM = [
         {
           day: 'Lun', title: 'Lundi — Pecs (Volume & Tension)', rounds: 4, restSec: 90,
           meta: '4 tours • 25 min • Repos 1m30 entre chaque tour',
           exercises: [
-            { name: 'Pompes tempo lent', target: '12 à 15 répétitions', sec: 0, tip: '3 sec à la descente, 1 sec de pause poitrine au ras du sol, remonte explosif. Coudes à 45°.' },
-            { name: 'Pompes piquées (Pike)', target: '8 à 10 répétitions', sec: 0, tip: 'Fesses hautes en V inversé, descends la tête vers le tapis pour cibler le haut des pecs.' },
-            { name: 'Pompes mains serrées', target: '10 à 12 répétitions', sec: 0, tip: 'Mains largeur épaules ou en diamant, garde les coudes proches des côtes.' },
-            { name: 'Gainage planche haute', target: '30 secondes', sec: 30, tip: 'Épaules exactement au-dessus des poignets, contracte fort les abdos et les fessiers.' }
+            { name: 'Pompes tempo lent', target: '12 à 15 répétitions', sec: 0, svg: 'pushup_tempo', query: 'pompes tempo lent technique musculation', tip: '3 sec à la descente, 1 sec de pause poitrine au ras du sol, remonte explosif. Coudes à 45°.' },
+            { name: 'Pompes piquées (Pike)', target: '8 à 10 répétitions', sec: 0, svg: 'pushup_pike', query: 'pike push up pompes piquees exercice', tip: 'Fesses hautes en V inversé, descends la tête vers le tapis pour cibler le haut des pecs.' },
+            { name: 'Pompes mains serrées', target: '10 à 12 répétitions', sec: 0, svg: 'pushup_close', query: 'pompes prises serrees diamant exercice', tip: 'Mains largeur épaules ou en diamant, garde les coudes proches des côtes.' },
+            { name: 'Gainage planche haute', target: '30 secondes', sec: 30, svg: 'plank_high', query: 'gainage planche haute position correcte', tip: 'Épaules exactement au-dessus des poignets, contracte fort les abdos et les fessiers.' }
           ]
         },
         {
           day: 'Mar', title: 'Mardi — Abdos & Transverse', rounds: 4, restSec: 60,
           meta: '4 tours • 20 min • Repos 1m00 entre chaque tour',
           exercises: [
-            { name: 'Relevés de bassin au sol', target: '15 répétitions', sec: 0, tip: 'Allongé sur le dos, plaque les lombaires au tapis et décolle uniquement le bas du dos.' },
-            { name: 'Hollow Body Hold', target: '30 secondes', sec: 30, tip: 'Bras tendus derrière la tête et jambes à 15 cm du sol. Le bas du dos ne doit jamais décoller.' },
-            { name: 'Prone Y-T-W au sol', target: '15 répétitions', sec: 0, tip: 'Allongé sur le ventre, lève les bras en Y, T puis W pour renforcer la posture.' },
-            { name: 'Stomach Vacuum', target: '3 x 15 secondes', sec: 15, tip: 'Expire tout l’air des poumons puis rentre le nombril au maximum vers la colonne.' }
+            { name: 'Relevés de bassin au sol', target: '15 répétitions', sec: 0, svg: 'reverse_crunch', query: 'releve de bassin au sol crunch inverse abdos', tip: 'Allongé sur le dos, plaque les lombaires au tapis et décolle uniquement le bas du dos.' },
+            { name: 'Hollow Body Hold', target: '30 secondes', sec: 30, svg: 'hollow_body', query: 'hollow body hold gainage banane exercice', tip: 'Bras tendus derrière la tête et jambes à 15 cm du sol. Le bas du dos ne doit jamais décoller.' },
+            { name: 'Prone Y-T-W au sol', target: '15 répétitions', sec: 0, svg: 'prone_ytw', query: 'prone ytw exercice dos posture au sol', tip: 'Allongé sur le ventre, lève les bras en Y, T puis W pour renforcer la posture.' },
+            { name: 'Stomach Vacuum', target: '3 x 15 secondes', sec: 15, svg: 'vacuum', query: 'stomach vacuum exercice transverse ventre plat', tip: 'Expire tout l’air des poumons puis rentre le nombril au maximum vers la colonne.' }
           ]
         },
         {
           day: 'Mer', title: 'Mercredi — Pecs (Intensité)', rounds: 4, restSec: 90,
           meta: '4 tours • 25 min • Repos 1m30 entre chaque tour',
           exercises: [
-            { name: 'Pompes archers', target: '6 à 8 reps (alternées)', sec: 0, tip: 'Mains très larges : fléchis un bras en gardant l’autre tendu sur le côté, puis alterne.' },
-            { name: 'Pompes larges', target: '10 à 12 répétitions', sec: 0, tip: 'Mains plus larges que les épaules, descends profondément pour étirer les pectoraux.' },
-            { name: 'Max pompes classiques', target: 'Max propre (-2 reps échec)', sec: 0, tip: 'Enchaîne des pompes strictes sans creuser le dos. Arrête-toi 2 reps avant l’échec.' },
-            { name: 'Gainage latéral', target: '45 sec par côté', sec: 45, tip: 'Sur l’avant-bras, corps parfaitement aligné, ne laisse pas tomber la hanche.' }
+            { name: 'Pompes archers', target: '6 à 8 reps (alternées)', sec: 0, svg: 'pushup_archer', query: 'pompes archers archer push up tutoriel', tip: 'Mains très larges : fléchis un bras en gardant l’autre tendu sur le côté, puis alterne.' },
+            { name: 'Pompes larges', target: '10 à 12 répétitions', sec: 0, svg: 'pushup_wide', query: 'pompes prises larges pectoraux exercice', tip: 'Mains plus larges que les épaules, descends profondément pour étirer les pectoraux.' },
+            { name: 'Max pompes classiques', target: 'Max propre (-2 reps échec)', sec: 0, svg: 'pushup_classic', query: 'faire une pompe parfaite technique', tip: 'Enchaîne des pompes strictes sans creuser le dos. Arrête-toi 2 reps avant l’échec.' },
+            { name: 'Gainage latéral', target: '45 sec par côté', sec: 45, svg: 'plank_side', query: 'gainage lateral oblique position', tip: 'Sur l’avant-bras, corps parfaitement aligné, ne laisse pas tomber la hanche.' }
           ]
         },
         {
           day: 'Jeu', title: 'Jeudi — Bas du corps & Cardio', rounds: 4, restSec: 60,
           meta: '4 tours • 20 min • Repos 1m00 entre chaque tour',
           exercises: [
-            { name: 'Squats poids du corps', target: '20 répétitions', sec: 0, tip: 'Pieds largeur épaules, descends les hanches sous les genoux en gardant le buste fier.' },
-            { name: 'Fentes arrière', target: '12 reps par jambe', sec: 0, tip: 'Fais un grand pas en arrière, le genou arrière frôle le tapis sans taper.' },
-            { name: 'Mountain Climbers lents', target: '30 secondes', sec: 30, tip: 'En position de pompe, ramène lentement chaque genou vers la poitrine.' },
-            { name: 'Ponts fessiers (Glute Bridge)', target: '20 répétitions', sec: 0, tip: 'Allongé sur le dos, pousse dans les talons et contracte fort les fessiers 1 sec en haut.' }
+            { name: 'Squats poids du corps', target: '20 répétitions', sec: 0, svg: 'squat', query: 'squat poids du corps execution parfaite', tip: 'Pieds largeur épaules, descends les hanches sous les genoux en gardant le buste fier.' },
+            { name: 'Fentes arrière', target: '12 reps par jambe', sec: 0, svg: 'lunge', query: 'fentes arriere exercice jambes technique', tip: 'Fais un grand pas en arrière, le genou arrière frôle le tapis sans taper.' },
+            { name: 'Mountain Climbers lents', target: '30 secondes', sec: 30, svg: 'mountain_climber', query: 'mountain climbers lents abdos exercice', tip: 'En position de pompe, ramène lentement chaque genou vers la poitrine.' },
+            { name: 'Ponts fessiers (Glute Bridge)', target: '20 répétitions', sec: 0, svg: 'glute_bridge', query: 'pont fessier glute bridge au sol', tip: 'Allongé sur le dos, pousse dans les talons et contracte fort les fessiers 1 sec en haut.' }
           ]
         },
         {
           day: 'Ven', title: 'Vendredi — Pecs & Abdos Finition', rounds: 3, restSec: 60,
           meta: '3 tours • 25 min • Repos 1m00',
           exercises: [
-            { name: 'Pompes tempo 3s', target: '12 répétitions', sec: 0, tip: 'Contrôle total sur la descente (3 secondes) pour maximiser la congestion.' },
-            { name: 'Crunchs inversés', target: '15 répétitions', sec: 0, tip: 'Ramène les genoux vers le front en enroulant le bassin.' },
-            { name: 'Pompes piquées', target: '10 répétitions', sec: 0, tip: 'Focus sur le haut des pectoraux.' },
-            { name: 'Bicycle Crunchs lents', target: '20 répétitions (10/côté)', sec: 0, tip: 'Amène l’épaule vers le genou opposé lentement, sans tirer sur la nuque.' },
-            { name: 'Finisher : Max pompes', target: '1 série maximale', sec: 0, tip: 'Dernier effort de la semaine sur les pecs : donne tout en gardant le gainage.' }
+            { name: 'Pompes tempo 3s', target: '12 répétitions', sec: 0, svg: 'pushup_tempo', query: 'pompes tempo lent technique musculation', tip: 'Contrôle total sur la descente (3 secondes) pour maximiser la congestion.' },
+            { name: 'Crunchs inversés', target: '15 répétitions', sec: 0, svg: 'reverse_crunch', query: 'crunch inverse bas des abdos exercice', tip: 'Ramène les genoux vers le front en enroulant le bassin.' },
+            { name: 'Pompes piquées', target: '10 répétitions', sec: 0, svg: 'pushup_pike', query: 'pike push up pompes piquees exercice', tip: 'Focus sur le haut des pectoraux.' },
+            { name: 'Bicycle Crunchs lents', target: '20 répétitions (10/côté)', sec: 0, svg: 'bicycle_crunch', query: 'bicycle crunch abdos obliques execution', tip: 'Amène l’épaule vers le genou opposé lentement, sans tirer sur la nuque.' },
+            { name: 'Finisher : Max pompes', target: '1 série maximale', sec: 0, svg: 'pushup_classic', query: 'faire une pompe parfaite technique', tip: 'Dernier effort de la semaine sur les pecs : donne tout en gardant le gainage.' }
           ]
         },
         {
           day: 'Sam', title: 'Samedi — Posture & Taille fine', rounds: 4, restSec: 60,
           meta: '4 tours • 20 min • Repos 1m00 entre chaque tour',
           exercises: [
-            { name: 'Superman avec tirage', target: '15 répétitions', sec: 0, tip: 'Décolle le buste du tapis et tire les coudes vers les côtes en serrant les omoplates.' },
-            { name: 'Bird-Dog lent', target: '12 reps (6 par côté)', sec: 0, tip: 'À quatre pattes, tends bras et jambe opposés et maintiens 2 sec en haut.' },
-            { name: 'Planche RKC (Haute tension)', target: '30 secondes', sec: 30, tip: 'Contracte simultanément abdos, fessiers et quadriceps à 100 % pendant 30 sec.' },
-            { name: 'Stomach Vacuum', target: '3 x 15 secondes', sec: 15, tip: 'Rentre le ventre au maximum pour affiner le tour de taille.' }
+            { name: 'Superman avec tirage', target: '15 répétitions', sec: 0, svg: 'superman_pull', query: 'superman tirage dos au sol exercice', tip: 'Décolle le buste du tapis et tire les coudes vers les côtes en serrant les omoplates.' },
+            { name: 'Bird-Dog lent', target: '12 reps (6 par côté)', sec: 0, svg: 'bird_dog', query: 'bird dog exercice gainage dos', tip: 'À quatre pattes, tends bras et jambe opposés et maintiens 2 sec en haut.' },
+            { name: 'Planche RKC (Haute tension)', target: '30 secondes', sec: 30, svg: 'plank_rkc', query: 'planche rkc gainage haute tension', tip: 'Contracte simultanément abdos, fessiers et quadriceps à 100 % pendant 30 sec.' },
+            { name: 'Stomach Vacuum', target: '3 x 15 secondes', sec: 15, svg: 'vacuum', query: 'stomach vacuum exercice transverse ventre plat', tip: 'Rentre le ventre au maximum pour affiner le tour de taille.' }
           ]
         },
         {
           day: 'Dim', title: 'Dimanche — Mobilité & Récupération', rounds: 2, restSec: 30,
           meta: '2 passages • 15 min • Respiration lente',
           exercises: [
-            { name: 'Étirement Pecs au sol', target: '45 sec par côté', sec: 45, tip: 'Allongé sur le ventre, bras tendu à 90° sur le côté, pivote doucement le buste.' },
-            { name: 'Posture du Cobra', target: '45 secondes', sec: 45, tip: 'Bassin au sol, pousse sur les mains pour étirer les abdominaux.' },
-            { name: 'Mobilité poignets & épaules', target: '60 secondes', sec: 60, tip: 'Rotations douces des poignets et étirement des avant-bras au sol.' }
+            { name: 'Étirement Pecs au sol', target: '45 sec par côté', sec: 45, svg: 'stretch_pec', query: 'etirement pectoraux au sol', tip: 'Allongé sur le ventre, bras tendu à 90° sur le côté, pivote doucement le buste.' },
+            { name: 'Posture du Cobra', target: '45 secondes', sec: 45, svg: 'stretch_cobra', query: 'posture du cobra etirement abdos', tip: 'Bassin au sol, pousse sur les mains pour étirer les abdominaux.' },
+            { name: 'Mobilité poignets & épaules', target: '60 secondes', sec: 60, svg: 'mobility_wrist', query: 'echauffement mobilite poignets pompes', tip: 'Rotations douces des poignets et étirement des avant-bras au sol.' }
           ]
         }
       ];
@@ -329,7 +530,7 @@
 
       function loadState() {
         try {
-          const raw = window.localStorage.getItem('coachAppV3');
+          const raw = window.localStorage.getItem('coachAppV4');
           return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : defaultState;
         } catch (e) {
           return defaultState;
@@ -340,7 +541,7 @@
 
       function save() {
         try {
-          window.localStorage.setItem('coachAppV3', JSON.stringify(state));
+          window.localStorage.setItem('coachAppV4', JSON.stringify(state));
         } catch (e) {}
       }
 
@@ -464,6 +665,9 @@
         document.getElementById('round-display').textContent = state.round + ' / ' + session.rounds;
         document.getElementById('ex-name').textContent = ex.name;
         document.getElementById('ex-target').textContent = ex.target;
+        document.getElementById('ex-svg').innerHTML = SVGS[ex.svg] || '';
+        document.getElementById('ex-caption').textContent = 'Position : ' + ex.name;
+        document.getElementById('ex-video-link').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.query);
         document.getElementById('ex-tip').textContent = ex.tip;
         document.getElementById('btn-start-ex').textContent = ex.sec > 0 ? '▶ Lancer ' + ex.sec + 's' : '▶ Repos ' + session.restSec + 's';
 
@@ -508,7 +712,6 @@
         }).join('');
       }
 
-      // Gestionnaire unique de tous les clics
       document.addEventListener('click', function(e) {
         const target = e.target.closest('[data-action]');
         if (!target) return;
