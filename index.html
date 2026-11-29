@@ -4,113 +4,91 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Coach Pecs & Abdos</title>
   <style>
     :root {
-      --bg: #090d16;
-      --card: #121826;
-      --card-light: #1a2234;
-      --border: #263044;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --green: #10b981;
-      --green-dark: #059669;
-      --blue: #3b82f6;
-      --orange: #f59e0b;
-      --purple: #a855f7;
-      --red: #ef4444;
+      --bg: #090d16; --card: #121826; --card-light: #1a2234; --border: #263044;
+      --text: #f1f5f9; --muted: #94a3b8; --green: #10b981; --blue: #3b82f6;
+      --orange: #f59e0b; --purple: #a855f7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg); color: var(--text); padding: 16px 16px 90px 16px; max-width: 650px; margin: 0 auto; line-height: 1.45; }
-
-    /* Header */
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    header h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.3px; }
+    header h1 { font-size: 1.25rem; font-weight: 800; }
     .badge { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
 
-    /* Day Pills */
-    .days-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; scrollbar-width: none; }
-    .days-scroll::-webkit-scrollbar { display: none; }
-    .day-pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.2s; }
+    .days-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+    .day-pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .day-pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
     .day-pill.done-day { border-color: var(--green); color: var(--green); }
     .day-pill.active.done-day { background: var(--green); color: #fff; }
 
-    /* Cards */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
     .session-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
     .session-title { font-size: 1.1rem; font-weight: 700; color: #fff; }
     .session-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
-    /* Active Exercise Spotlight */
-    .spotlight { background: linear-gradient(145deg, #162033, #111827); border: 1px solid #2d3b55; border-radius: 16px; padding: 18px; margin-bottom: 16px; position: relative; }
+    .spotlight { background: linear-gradient(145deg, #162033, #111827); border: 1px solid #2d3b55; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
     .spot-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .step-tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--blue); background: rgba(59, 130, 246, 0.15); padding: 4px 10px; border-radius: 8px; }
+    .step-tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--blue); background: rgba(59, 130, 246, 0.15); padding: 4px 10px; border-radius: 8px; }
     .round-control { display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 4px 10px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.85rem; font-weight: 700; }
-    .round-btn { background: var(--card-light); border: none; color: #fff; width: 24px; height: 24px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .round-btn { background: var(--card-light); border: none; color: #fff; width: 26px; height: 26px; border-radius: 6px; font-weight: bold; cursor: pointer; }
     .ex-name { font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; color: #fff; }
     .ex-target { font-size: 1.05rem; font-weight: 700; color: var(--green); margin-bottom: 8px; }
     .ex-tip { font-size: 0.88rem; color: var(--muted); background: rgba(0,0,0,0.25); padding: 10px 12px; border-radius: 10px; border-left: 3px solid var(--blue); margin-bottom: 16px; }
 
-    /* Timer / Compteur */
     .timer-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 14px; }
-    .timer-mode { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-    .mode-work { color: var(--green); }
-    .mode-rest { color: var(--orange); }
-    .timer-digits { font-size: 2.8rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; line-height: 1.1; margin-bottom: 10px; }
+    .timer-mode { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; color: var(--green); }
+    .timer-mode.rest { color: var(--orange); }
+    .timer-digits { font-size: 2.8rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; margin-bottom: 10px; }
     .timer-progress { width: 100%; height: 6px; background: var(--card-light); border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
-    .timer-bar { height: 100%; width: 100%; background: var(--green); transition: width 0.25s linear, background 0.3s; }
+    .timer-bar { height: 100%; width: 100%; background: var(--green); transition: width 0.25s linear; }
     .timer-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
-    /* Buttons */
-    button { border: none; border-radius: 10px; padding: 10px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: transform 0.1s, opacity 0.2s; }
-    button:active { transform: scale(0.97); }
+    button { border: none; border-radius: 10px; padding: 10px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+    button:active { opacity: 0.8; }
     .btn-primary { background: var(--green); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-orange { background: var(--orange); color: #000; }
     .btn-ghost { background: var(--card-light); color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
-
     .nav-ex { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 8px; }
 
-    /* Exercise List */
     .ex-item { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 12px; background: var(--card-light); margin-bottom: 8px; border: 1px solid transparent; cursor: pointer; }
     .ex-item.current { border-color: var(--blue); background: rgba(59, 130, 246, 0.1); }
     .ex-item.completed { opacity: 0.55; }
-    .ex-item-left { display: flex; align-items: center; gap: 10px; }
+    .ex-item-left { display: flex; align-items: center; gap: 10px; pointer-events: none; }
     .ex-num { width: 26px; height: 26px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; color: var(--muted); flex-shrink: 0; }
     .ex-item.completed .ex-num { background: var(--green); color: #fff; }
     .ex-item-title { font-weight: 700; font-size: 0.92rem; }
     .ex-item-sub { font-size: 0.78rem; color: var(--muted); }
 
-    /* Macros */
     .macro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .macro-box { background: var(--card-light); padding: 10px 12px; border-radius: 12px; }
     .macro-top { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 6px; font-weight: 600; }
     .bar-bg { background: var(--bg); height: 7px; border-radius: 4px; overflow: hidden; }
     .bar-fill { height: 100%; transition: width 0.3s ease; }
 
-    .meal-card { background: var(--card-light); border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--border); }
-    .meal-head { display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-    .meal-left { display: flex; align-items: center; gap: 10px; }
-    .meal-left input { width: 20px; height: 20px; accent-color: var(--green); }
+    .meal-card { background: var(--card-light); border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--border); cursor: pointer; }
+    .meal-head { display: flex; align-items: center; gap: 10px; pointer-events: none; }
+    .meal-check { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: bold; flex-shrink: 0; }
+    .meal-card.checked .meal-check { background: var(--green); border-color: var(--green); color: #fff; }
     .meal-title { font-weight: 700; font-size: 0.95rem; }
+    .meal-card.checked .meal-title { text-decoration: line-through; color: var(--muted); }
     .meal-macros { font-size: 0.75rem; color: var(--green); font-weight: 600; }
-    .meal-details { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+    .meal-details { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); pointer-events: none; }
     .meal-details li { margin-left: 16px; margin-bottom: 2px; }
 
-    /* Logs Table */
     .form-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px; margin-bottom: 12px; }
     input[type="number"] { background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 10px; width: 100%; font-size: 0.9rem; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { padding: 10px 6px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 600; }
 
-    /* Bottom Navigation */
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(18, 24, 38, 0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0 max(10px, env(safe-area-inset-bottom)); z-index: 100; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #121826; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; }
     .nav-btn { background: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.75rem; font-weight: 600; padding: 4px 16px; }
     .nav-btn.active { color: var(--blue); }
+    .nav-btn span { pointer-events: none; }
     .nav-icon { font-size: 1.25rem; }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
@@ -126,56 +104,53 @@
     <span class="badge" id="streak-badge">0 / 7 séances</span>
   </header>
 
-  <!-- ONGLET 1 : SÉANCE GUIDÉE -->
+  <!-- ONGLET 1 : SEANCE -->
   <div id="tab-workout" class="tab-content active">
     <div class="days-scroll" id="day-pills"></div>
 
     <div class="card">
       <div class="session-header">
         <div>
-          <div class="session-title" id="w-title">Lundi — Pecs (Volume)</div>
-          <div class="session-meta" id="w-meta">4 tours • Repos 1m30 entre les tours</div>
+          <div class="session-title" id="w-title">Lundi — Pecs</div>
+          <div class="session-meta" id="w-meta">4 tours • 25 min</div>
         </div>
-        <button class="btn-ghost btn-sm" id="btn-complete-day" onclick="toggleDayDone()">Valider séance</button>
+        <button type="button" class="btn-ghost btn-sm" id="btn-complete-day" data-action="toggle-day">Valider séance</button>
       </div>
 
-      <!-- CARTE EXERCICE ACTIF + COMPTEUR -->
       <div class="spotlight">
         <div class="spot-top">
           <span class="step-tag" id="ex-step">Exercice 1 / 4</span>
           <div class="round-control">
             <span>Tour</span>
-            <button class="round-btn" onclick="changeRound(-1)">-</button>
+            <button type="button" class="round-btn" data-action="round-minus">-</button>
             <span id="round-display" style="color:var(--green);">1 / 4</span>
-            <button class="round-btn" onclick="changeRound(1)">+</button>
+            <button type="button" class="round-btn" data-action="round-plus">+</button>
           </div>
         </div>
 
         <div class="ex-name" id="ex-name">Pompes tempo lent</div>
         <div class="ex-target" id="ex-target">12 à 15 répétitions</div>
-        <div class="ex-tip" id="ex-tip">3 sec à la descente, 1 sec en bas, poussée explosive. Coudes à 45° du buste.</div>
+        <div class="ex-tip" id="ex-tip">3 sec à la descente, 1 sec en bas, poussée explosive.</div>
 
-        <!-- COMPTEUR / CHRONO -->
         <div class="timer-panel">
-          <div class="timer-mode mode-work" id="timer-mode">COMPTEUR EFFORT / REPOS</div>
+          <div class="timer-mode" id="timer-mode">COMPTEUR EFFORT / REPOS</div>
           <div class="timer-digits" id="timer-display">01:30</div>
           <div class="timer-progress"><div class="timer-bar" id="timer-bar"></div></div>
           <div class="timer-actions">
-            <button class="btn-primary" id="btn-start-ex" onclick="startExerciseOrRest()">▶ Lancer</button>
-            <button class="btn-ghost" onclick="togglePause()">⏸ Pause</button>
-            <button class="btn-orange" onclick="startTimer(60, 'REPOS (1 MIN)', true)">Repos 1m</button>
-            <button class="btn-orange" onclick="startTimer(90, 'REPOS (1M30)', true)">Repos 1m30</button>
+            <button type="button" class="btn-primary" id="btn-start-ex" data-action="start-ex">▶ Lancer</button>
+            <button type="button" class="btn-ghost" id="btn-pause" data-action="toggle-pause">⏸ Pause</button>
+            <button type="button" class="btn-orange" data-action="start-rest" data-sec="60">Repos 1m</button>
+            <button type="button" class="btn-orange" data-action="start-rest" data-sec="90">Repos 1m30</button>
           </div>
         </div>
 
         <div class="nav-ex">
-          <button class="btn-ghost" onclick="prevEx()">← Préc.</button>
-          <button class="btn-blue" onclick="finishCurrentEx()">✓ Fait & Suivant</button>
-          <button class="btn-ghost" onclick="nextEx()">Suiv. →</button>
+          <button type="button" class="btn-ghost" data-action="prev-ex">← Préc.</button>
+          <button type="button" class="btn-blue" data-action="finish-ex">✓ Fait & Suivant</button>
+          <button type="button" class="btn-ghost" data-action="next-ex">Suiv. →</button>
         </div>
       </div>
 
-      <!-- LISTE DES EXERCICES DU JOUR -->
       <div style="font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Programme de la séance</div>
       <div id="ex-list"></div>
     </div>
@@ -187,9 +162,9 @@
       <div class="session-header">
         <div>
           <div class="session-title">Macros du jour</div>
-          <div class="session-meta">Objectif : 2 320 kcal • 2.2g protéines/kg</div>
+          <div class="session-meta">Objectif : 2 320 kcal • 138g protéines</div>
         </div>
-        <button class="btn-ghost btn-sm" onclick="resetMeals()">Nouveau jour</button>
+        <button type="button" class="btn-ghost btn-sm" data-action="reset-meals">Nouveau jour</button>
       </div>
 
       <div class="macro-grid">
@@ -223,8 +198,419 @@
           <div class="session-title">Mensurations & Records</div>
           <div class="session-meta">Pèse-toi le matin à jeun 1x / semaine</div>
         </div>
-        <button class="btn-ghost btn-sm" onclick="copyMarkdown()">Copier MD</button>
+        <button type="button" class="btn-ghost btn-sm" data-action="copy-md">Copier MD</button>
       </div>
 
       <div class="form-row">
-        <input type="number" step="0.1" id="in-w" placeholder="Poids (kg)"
+        <input type="number" step="0.1" id="in-w" placeholder="Poids (kg)" />
+        <input type="number" step="0.5" id="in-waist" placeholder="Taille (cm)" />
+        <input type="number" id="in-p" placeholder="Max pompes" />
+        <button type="button" class="btn-primary" data-action="add-log">+</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Poids</th><th>Taille</th><th>Pompes</th><th></th></tr>
+        </thead>
+        <tbody id="logs-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-action="switch-tab" data-tab="workout">
+      <span class="nav-icon">💪</span>
+      <span>Séance</span>
+    </button>
+    <button type="button" class="nav-btn" data-action="switch-tab" data-tab="nutrition">
+      <span class="nav-icon">🥗</span>
+      <span>Nutrition</span>
+    </button>
+    <button type="button" class="nav-btn" data-action="switch-tab" data-tab="progress">
+      <span class="nav-icon">📈</span>
+      <span>Suivi</span>
+    </button>
+  </nav>
+
+  <script>
+    (function() {
+      const PROGRAM = [
+        {
+          day: 'Lun', title: 'Lundi — Pecs (Volume & Tension)', rounds: 4, restSec: 90,
+          meta: '4 tours • 25 min • Repos 1m30 entre chaque tour',
+          exercises: [
+            { name: 'Pompes tempo lent', target: '12 à 15 répétitions', sec: 0, tip: '3 sec à la descente, 1 sec de pause poitrine au ras du sol, remonte explosif. Coudes à 45°.' },
+            { name: 'Pompes piquées (Pike)', target: '8 à 10 répétitions', sec: 0, tip: 'Fesses hautes en V inversé, descends la tête vers le tapis pour cibler le haut des pecs.' },
+            { name: 'Pompes mains serrées', target: '10 à 12 répétitions', sec: 0, tip: 'Mains largeur épaules ou en diamant, garde les coudes proches des côtes.' },
+            { name: 'Gainage planche haute', target: '30 secondes', sec: 30, tip: 'Épaules exactement au-dessus des poignets, contracte fort les abdos et les fessiers.' }
+          ]
+        },
+        {
+          day: 'Mar', title: 'Mardi — Abdos & Transverse', rounds: 4, restSec: 60,
+          meta: '4 tours • 20 min • Repos 1m00 entre chaque tour',
+          exercises: [
+            { name: 'Relevés de bassin au sol', target: '15 répétitions', sec: 0, tip: 'Allongé sur le dos, plaque les lombaires au tapis et décolle uniquement le bas du dos.' },
+            { name: 'Hollow Body Hold', target: '30 secondes', sec: 30, tip: 'Bras tendus derrière la tête et jambes à 15 cm du sol. Le bas du dos ne doit jamais décoller.' },
+            { name: 'Prone Y-T-W au sol', target: '15 répétitions', sec: 0, tip: 'Allongé sur le ventre, lève les bras en Y, T puis W pour renforcer la posture.' },
+            { name: 'Stomach Vacuum', target: '3 x 15 secondes', sec: 15, tip: 'Expire tout l’air des poumons puis rentre le nombril au maximum vers la colonne.' }
+          ]
+        },
+        {
+          day: 'Mer', title: 'Mercredi — Pecs (Intensité)', rounds: 4, restSec: 90,
+          meta: '4 tours • 25 min • Repos 1m30 entre chaque tour',
+          exercises: [
+            { name: 'Pompes archers', target: '6 à 8 reps (alternées)', sec: 0, tip: 'Mains très larges : fléchis un bras en gardant l’autre tendu sur le côté, puis alterne.' },
+            { name: 'Pompes larges', target: '10 à 12 répétitions', sec: 0, tip: 'Mains plus larges que les épaules, descends profondément pour étirer les pectoraux.' },
+            { name: 'Max pompes classiques', target: 'Max propre (-2 reps échec)', sec: 0, tip: 'Enchaîne des pompes strictes sans creuser le dos. Arrête-toi 2 reps avant l’échec.' },
+            { name: 'Gainage latéral', target: '45 sec par côté', sec: 45, tip: 'Sur l’avant-bras, corps parfaitement aligné, ne laisse pas tomber la hanche.' }
+          ]
+        },
+        {
+          day: 'Jeu', title: 'Jeudi — Bas du corps & Cardio', rounds: 4, restSec: 60,
+          meta: '4 tours • 20 min • Repos 1m00 entre chaque tour',
+          exercises: [
+            { name: 'Squats poids du corps', target: '20 répétitions', sec: 0, tip: 'Pieds largeur épaules, descends les hanches sous les genoux en gardant le buste fier.' },
+            { name: 'Fentes arrière', target: '12 reps par jambe', sec: 0, tip: 'Fais un grand pas en arrière, le genou arrière frôle le tapis sans taper.' },
+            { name: 'Mountain Climbers lents', target: '30 secondes', sec: 30, tip: 'En position de pompe, ramène lentement chaque genou vers la poitrine.' },
+            { name: 'Ponts fessiers (Glute Bridge)', target: '20 répétitions', sec: 0, tip: 'Allongé sur le dos, pousse dans les talons et contracte fort les fessiers 1 sec en haut.' }
+          ]
+        },
+        {
+          day: 'Ven', title: 'Vendredi — Pecs & Abdos Finition', rounds: 3, restSec: 60,
+          meta: '3 tours • 25 min • Repos 1m00',
+          exercises: [
+            { name: 'Pompes tempo 3s', target: '12 répétitions', sec: 0, tip: 'Contrôle total sur la descente (3 secondes) pour maximiser la congestion.' },
+            { name: 'Crunchs inversés', target: '15 répétitions', sec: 0, tip: 'Ramène les genoux vers le front en enroulant le bassin.' },
+            { name: 'Pompes piquées', target: '10 répétitions', sec: 0, tip: 'Focus sur le haut des pectoraux.' },
+            { name: 'Bicycle Crunchs lents', target: '20 répétitions (10/côté)', sec: 0, tip: 'Amène l’épaule vers le genou opposé lentement, sans tirer sur la nuque.' },
+            { name: 'Finisher : Max pompes', target: '1 série maximale', sec: 0, tip: 'Dernier effort de la semaine sur les pecs : donne tout en gardant le gainage.' }
+          ]
+        },
+        {
+          day: 'Sam', title: 'Samedi — Posture & Taille fine', rounds: 4, restSec: 60,
+          meta: '4 tours • 20 min • Repos 1m00 entre chaque tour',
+          exercises: [
+            { name: 'Superman avec tirage', target: '15 répétitions', sec: 0, tip: 'Décolle le buste du tapis et tire les coudes vers les côtes en serrant les omoplates.' },
+            { name: 'Bird-Dog lent', target: '12 reps (6 par côté)', sec: 0, tip: 'À quatre pattes, tends bras et jambe opposés et maintiens 2 sec en haut.' },
+            { name: 'Planche RKC (Haute tension)', target: '30 secondes', sec: 30, tip: 'Contracte simultanément abdos, fessiers et quadriceps à 100 % pendant 30 sec.' },
+            { name: 'Stomach Vacuum', target: '3 x 15 secondes', sec: 15, tip: 'Rentre le ventre au maximum pour affiner le tour de taille.' }
+          ]
+        },
+        {
+          day: 'Dim', title: 'Dimanche — Mobilité & Récupération', rounds: 2, restSec: 30,
+          meta: '2 passages • 15 min • Respiration lente',
+          exercises: [
+            { name: 'Étirement Pecs au sol', target: '45 sec par côté', sec: 45, tip: 'Allongé sur le ventre, bras tendu à 90° sur le côté, pivote doucement le buste.' },
+            { name: 'Posture du Cobra', target: '45 secondes', sec: 45, tip: 'Bassin au sol, pousse sur les mains pour étirer les abdominaux.' },
+            { name: 'Mobilité poignets & épaules', target: '60 secondes', sec: 60, tip: 'Rotations douces des poignets et étirement des avant-bras au sol.' }
+          ]
+        }
+      ];
+
+      const MEALS = [
+        { id: 'm1', name: 'Petit-déjeuner', macros: '590 kcal • 28g P • 74g G • 20g L', items: ['3 œufs entiers (215 kcal)', '75g flocons d’avoine (280 kcal)', '1 banane moyenne (95 kcal)'], kcal: 590, p: 28, c: 74, f: 20 },
+        { id: 'm2', name: 'Déjeuner', macros: '710 kcal • 46g P • 102g G • 13g L', items: ['150g blanc de poulet cru (165 kcal)', '100g riz basmati cru (350 kcal)', '200g légumes verts + 1 c.s huile d’olive (140 kcal)', '1 pomme ou kiwi (55 kcal)'], kcal: 710, p: 46, c: 102, f: 13 },
+        { id: 'm3', name: 'Collation (Pré/Post séance)', macros: '310 kcal • 20g P • 13g G • 20g L', items: ['200g fromage blanc 3% (140 kcal)', '20g d’amandes (115 kcal)', '1 carré chocolat noir 70% (55 kcal)'], kcal: 310, p: 20, c: 13, f: 20 },
+        { id: 'm4', name: 'Dîner', macros: '710 kcal • 44g P • 103g G • 13.5g L', items: ['120g dinde ou cabillaud cru (125 kcal)', '100g lentilles vertes cuites (115 kcal)', '100g pâtes complètes crues (345 kcal)', '200g légumes + 1 c.s huile d’olive (125 kcal)'], kcal: 710, p: 44, c: 103, f: 13.5 }
+      ];
+
+      const jsDay = new Date().getDay();
+      const todayIdx = jsDay === 0 ? 6 : jsDay - 1;
+
+      const defaultState = {
+        dayIdx: todayIdx,
+        exIdx: 0,
+        round: 1,
+        doneEx: {},
+        doneDays: {},
+        meals: {},
+        logs: [{ date: 'Départ', w: '63.0', waist: '-', p: '15' }]
+      };
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem('coachAppV3');
+          return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : defaultState;
+        } catch (e) {
+          return defaultState;
+        }
+      }
+
+      let state = loadState();
+
+      function save() {
+        try {
+          window.localStorage.setItem('coachAppV3', JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let audioCtx = null;
+      function beep(freq, duration) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.frequency.value = freq || 880;
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.15));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (duration || 0.15));
+        } catch (e) {}
+      }
+
+      let timerInterval = null;
+      let totalSeconds = 90;
+      let remainingSeconds = 90;
+      let isPaused = false;
+      let isRestTimer = false;
+
+      function updateTimerUI() {
+        const m = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+        const s = String(remainingSeconds % 60).padStart(2, '0');
+        document.getElementById('timer-display').textContent = m + ':' + s;
+        const pct = totalSeconds > 0 ? (remainingSeconds / totalSeconds) * 100 : 0;
+        const bar = document.getElementById('timer-bar');
+        bar.style.width = pct + '%';
+        bar.style.background = isRestTimer ? 'var(--orange)' : 'var(--green)';
+      }
+
+      function startTimer(sec, label, rest) {
+        clearInterval(timerInterval);
+        totalSeconds = sec;
+        remainingSeconds = sec;
+        isPaused = false;
+        isRestTimer = !!rest;
+        document.getElementById('btn-pause').textContent = '⏸ Pause';
+        const modeEl = document.getElementById('timer-mode');
+        modeEl.textContent = label;
+        modeEl.className = 'timer-mode' + (rest ? ' rest' : '');
+        beep(660, 0.1);
+        updateTimerUI();
+
+        timerInterval = setInterval(function() {
+          if (isPaused) return;
+          remainingSeconds--;
+          if (remainingSeconds <= 3 && remainingSeconds > 0) beep(600, 0.1);
+          if (remainingSeconds <= 0) {
+            remainingSeconds = 0;
+            updateTimerUI();
+            clearInterval(timerInterval);
+            beep(1046, 0.35);
+            modeEl.textContent = rest ? 'REPOS TERMINÉ — C’EST REPARTI !' : 'TEMPS ÉCOULÉ — BRAVO !';
+            return;
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+
+      function selectDay(idx) {
+        state.dayIdx = idx;
+        state.exIdx = 0;
+        state.round = 1;
+        clearInterval(timerInterval);
+        const session = PROGRAM[idx];
+        const firstEx = session.exercises[0];
+        totalSeconds = firstEx.sec > 0 ? firstEx.sec : session.restSec;
+        remainingSeconds = totalSeconds;
+        isRestTimer = firstEx.sec === 0;
+        document.getElementById('timer-mode').textContent = firstEx.sec > 0 ? 'PRÊT POUR L’EFFORT' : 'CHRONO DE REPOS';
+        document.getElementById('timer-mode').className = 'timer-mode' + (isRestTimer ? ' rest' : '');
+        updateTimerUI();
+        save();
+        renderWorkout();
+      }
+
+      function selectEx(idx) {
+        state.exIdx = idx;
+        clearInterval(timerInterval);
+        const session = PROGRAM[state.dayIdx];
+        const ex = session.exercises[idx];
+        totalSeconds = ex.sec > 0 ? ex.sec : session.restSec;
+        remainingSeconds = totalSeconds;
+        isRestTimer = ex.sec === 0;
+        document.getElementById('timer-mode').textContent = ex.sec > 0 ? 'DURÉE : ' + ex.sec + ' SEC' : 'CHRONO DE REPOS';
+        document.getElementById('timer-mode').className = 'timer-mode' + (isRestTimer ? ' rest' : '');
+        updateTimerUI();
+        save();
+        renderWorkout();
+      }
+
+      function renderWorkout() {
+        const pills = document.getElementById('day-pills');
+        pills.innerHTML = PROGRAM.map(function(p, i) {
+          const activeCls = i === state.dayIdx ? ' active' : '';
+          const doneCls = state.doneDays[i] ? ' done-day' : '';
+          return '<button type="button" class="day-pill' + activeCls + doneCls + '" data-action="select-day" data-idx="' + i + '">' + (state.doneDays[i] ? '✓ ' : '') + p.day + '</button>';
+        }).join('');
+
+        const doneCount = Object.values(state.doneDays).filter(Boolean).length;
+        document.getElementById('streak-badge').textContent = doneCount + ' / 7 séances';
+
+        const session = PROGRAM[state.dayIdx];
+        const ex = session.exercises[state.exIdx];
+
+        document.getElementById('w-title').textContent = session.title;
+        document.getElementById('w-meta').textContent = session.meta;
+        const btnDay = document.getElementById('btn-complete-day');
+        btnDay.textContent = state.doneDays[state.dayIdx] ? '✓ Validée' : 'Valider séance';
+        btnDay.style.color = state.doneDays[state.dayIdx] ? 'var(--green)' : '';
+
+        document.getElementById('ex-step').textContent = 'Exercice ' + (state.exIdx + 1) + ' / ' + session.exercises.length;
+        document.getElementById('round-display').textContent = state.round + ' / ' + session.rounds;
+        document.getElementById('ex-name').textContent = ex.name;
+        document.getElementById('ex-target').textContent = ex.target;
+        document.getElementById('ex-tip').textContent = ex.tip;
+        document.getElementById('btn-start-ex').textContent = ex.sec > 0 ? '▶ Lancer ' + ex.sec + 's' : '▶ Repos ' + session.restSec + 's';
+
+        const list = document.getElementById('ex-list');
+        list.innerHTML = session.exercises.map(function(item, i) {
+          const isDone = !!state.doneEx[state.dayIdx + '-' + i];
+          const isCurr = i === state.exIdx;
+          return '<div class="ex-item' + (isCurr ? ' current' : '') + (isDone ? ' completed' : '') + '" data-action="select-ex" data-idx="' + i + '">' +
+            '<div class="ex-item-left"><div class="ex-num">' + (isDone ? '✓' : (i + 1)) + '</div>' +
+            '<div><div class="ex-item-title">' + item.name + '</div><div class="ex-item-sub">' + item.target + '</div></div></div>' +
+            '<span style="color:var(--blue); font-size:0.8rem; font-weight:700; pointer-events:none;">' + (isCurr ? 'En cours' : 'Voir') + '</span></div>';
+        }).join('');
+      }
+
+      function renderNutrition() {
+        let kcal = 0, p = 0, c = 0, f = 0;
+        const container = document.getElementById('meals-container');
+        container.innerHTML = MEALS.map(function(m) {
+          const checked = !!state.meals[m.id];
+          if (checked) { kcal += m.kcal; p += m.p; c += m.c; f += m.f; }
+          return '<div class="meal-card' + (checked ? ' checked' : '') + '" data-action="toggle-meal" data-id="' + m.id + '">' +
+            '<div class="meal-head"><div class="meal-check">' + (checked ? '✓' : '') + '</div>' +
+            '<div><div class="meal-title">' + m.name + '</div><div class="meal-macros">' + m.macros + '</div></div></div>' +
+            '<ul class="meal-details">' + m.items.map(function(it) { return '<li>' + it + '</li>'; }).join('') + '</ul></div>';
+        }).join('');
+
+        document.getElementById('kcal-txt').textContent = kcal + ' / 2320';
+        document.getElementById('prot-txt').textContent = p + ' / 138g';
+        document.getElementById('carb-txt').textContent = c + ' / 292g';
+        document.getElementById('fat-txt').textContent = f + ' / 66.5g';
+
+        document.getElementById('kcal-bar').style.width = Math.min(100, (kcal / 2320) * 100) + '%';
+        document.getElementById('prot-bar').style.width = Math.min(100, (p / 138) * 100) + '%';
+        document.getElementById('carb-bar').style.width = Math.min(100, (c / 292) * 100) + '%';
+        document.getElementById('fat-bar').style.width = Math.min(100, (f / 66.5) * 100) + '%';
+      }
+
+      function renderLogs() {
+        document.getElementById('logs-body').innerHTML = state.logs.map(function(l, i) {
+          return '<tr><td>' + l.date + '</td><td><strong>' + l.w + '</strong> kg</td><td>' + l.waist + ' cm</td><td>' + l.p + '</td>' +
+            '<td><button type="button" class="btn-ghost btn-sm" data-action="del-log" data-idx="' + i + '">✕</button></td></tr>';
+        }).join('');
+      }
+
+      // Gestionnaire unique de tous les clics
+      document.addEventListener('click', function(e) {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+
+        if (action === 'select-day') {
+          selectDay(Number(target.getAttribute('data-idx')));
+        } else if (action === 'select-ex') {
+          selectEx(Number(target.getAttribute('data-idx')));
+        } else if (action === 'toggle-day') {
+          state.doneDays[state.dayIdx] = !state.doneDays[state.dayIdx];
+          save();
+          renderWorkout();
+        } else if (action === 'round-minus') {
+          state.round = Math.max(1, state.round - 1);
+          save();
+          renderWorkout();
+        } else if (action === 'round-plus') {
+          const maxR = PROGRAM[state.dayIdx].rounds;
+          state.round = Math.min(maxR, state.round + 1);
+          save();
+          renderWorkout();
+        } else if (action === 'start-ex') {
+          const session = PROGRAM[state.dayIdx];
+          const ex = session.exercises[state.exIdx];
+          if (ex.sec > 0) startTimer(ex.sec, 'EFFORT : ' + ex.name.toUpperCase(), false);
+          else startTimer(session.restSec, 'REPOS ENTRE SÉRIES', true);
+        } else if (action === 'toggle-pause') {
+          isPaused = !isPaused;
+          target.textContent = isPaused ? '▶ Reprendre' : '⏸ Pause';
+        } else if (action === 'start-rest') {
+          const sec = Number(target.getAttribute('data-sec'));
+          startTimer(sec, 'REPOS (' + sec + ' SEC)', true);
+        } else if (action === 'prev-ex') {
+          if (state.exIdx > 0) selectEx(state.exIdx - 1);
+        } else if (action === 'next-ex') {
+          if (state.exIdx < PROGRAM[state.dayIdx].exercises.length - 1) selectEx(state.exIdx + 1);
+        } else if (action === 'finish-ex') {
+          const session = PROGRAM[state.dayIdx];
+          state.doneEx[state.dayIdx + '-' + state.exIdx] = true;
+          if (state.exIdx < session.exercises.length - 1) {
+            selectEx(state.exIdx + 1);
+            startTimer(20, 'TRANSITION EXERCICE SUIVANT', true);
+          } else if (state.round < session.rounds) {
+            state.round++;
+            state.exIdx = 0;
+            session.exercises.forEach(function(_, i) { delete state.doneEx[state.dayIdx + '-' + i]; });
+            save();
+            renderWorkout();
+            startTimer(session.restSec, 'FIN DU TOUR — REPOS (' + session.restSec + 'S)', true);
+          } else {
+            state.doneDays[state.dayIdx] = true;
+            save();
+            renderWorkout();
+            beep(1046, 0.4);
+          }
+        } else if (action === 'toggle-meal') {
+          const id = target.getAttribute('data-id');
+          state.meals[id] = !state.meals[id];
+          save();
+          renderNutrition();
+        } else if (action === 'reset-meals') {
+          state.meals = {};
+          save();
+          renderNutrition();
+        } else if (action === 'add-log') {
+          const w = document.getElementById('in-w').value;
+          const waist = document.getElementById('in-waist').value;
+          const p = document.getElementById('in-p').value;
+          if (!w && !waist && !p) return;
+          state.logs.unshift({
+            date: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }),
+            w: w || '-', waist: waist || '-', p: p || '-'
+          });
+          document.getElementById('in-w').value = '';
+          document.getElementById('in-waist').value = '';
+          document.getElementById('in-p').value = '';
+          save();
+          renderLogs();
+        } else if (action === 'del-log') {
+          state.logs.splice(Number(target.getAttribute('data-idx')), 1);
+          save();
+          renderLogs();
+        } else if (action === 'copy-md') {
+          let md = '| Date | Poids (kg) | Taille (cm) | Max Pompes |\n| :--- | :---: | :---: | :---: |\n';
+          state.logs.forEach(function(l) { md += '| ' + l.date + ' | ' + l.w + ' | ' + l.waist + ' | ' + l.p + ' |\n'; });
+          if (navigator.clipboard) navigator.clipboard.writeText(md);
+          target.textContent = '✓ Copié !';
+          setTimeout(function() { target.textContent = 'Copier MD'; }, 1500);
+        } else if (action === 'switch-tab') {
+          const tab = target.getAttribute('data-tab');
+          document.querySelectorAll('.tab-content').forEach(function(el) { el.classList.remove('active'); });
+          document.querySelectorAll('.nav-btn').forEach(function(el) { el.classList.remove('active'); });
+          document.getElementById('tab-' + tab).classList.add('active');
+          target.classList.add('active');
+        }
+      });
+
+      selectDay(state.dayIdx);
+      renderNutrition();
+      renderLogs();
+    })();
+  </script>
+</body>
+</html>
