@@ -4,113 +4,103 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Coach Pecs & Abdos</title>
   <style>
     :root {
-      --bg: #090d16;
-      --card: #121826;
-      --card-light: #1a2234;
-      --border: #263044;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --green: #10b981;
-      --green-dark: #059669;
-      --blue: #3b82f6;
-      --orange: #f59e0b;
-      --purple: #a855f7;
-      --red: #ef4444;
+      --bg: #090d16; --card: #121826; --card-light: #1a2234; --border: #263044;
+      --text: #f1f5f9; --muted: #94a3b8; --green: #10b981; --blue: #3b82f6;
+      --orange: #f59e0b; --purple: #a855f7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg); color: var(--text); padding: 16px 16px 90px 16px; max-width: 650px; margin: 0 auto; line-height: 1.45; }
-
-    /* Header */
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    header h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.3px; }
+    header h1 { font-size: 1.25rem; font-weight: 800; }
     .badge { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
 
-    /* Day Pills */
-    .days-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; scrollbar-width: none; }
-    .days-scroll::-webkit-scrollbar { display: none; }
-    .day-pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.2s; }
+    .days-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+    .day-pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .day-pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
     .day-pill.done-day { border-color: var(--green); color: var(--green); }
     .day-pill.active.done-day { background: var(--green); color: #fff; }
 
-    /* Cards */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
     .session-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
     .session-title { font-size: 1.1rem; font-weight: 700; color: #fff; }
     .session-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
-    /* Active Exercise Spotlight */
-    .spotlight { background: linear-gradient(145deg, #162033, #111827); border: 1px solid #2d3b55; border-radius: 16px; padding: 18px; margin-bottom: 16px; position: relative; }
+    .spotlight { background: linear-gradient(145deg, #162033, #111827); border: 1px solid #2d3b55; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
     .spot-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .step-tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--blue); background: rgba(59, 130, 246, 0.15); padding: 4px 10px; border-radius: 8px; }
+    .step-tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--blue); background: rgba(59, 130, 246, 0.15); padding: 4px 10px; border-radius: 8px; }
     .round-control { display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 4px 10px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.85rem; font-weight: 700; }
-    .round-btn { background: var(--card-light); border: none; color: #fff; width: 24px; height: 24px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    .ex-name { font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; color: #fff; }
-    .ex-target { font-size: 1.05rem; font-weight: 700; color: var(--green); margin-bottom: 8px; }
-    .ex-tip { font-size: 0.88rem; color: var(--muted); background: rgba(0,0,0,0.25); padding: 10px 12px; border-radius: 10px; border-left: 3px solid var(--blue); margin-bottom: 16px; }
+    .round-btn { background: var(--card-light); border: none; color: #fff; width: 26px; height: 26px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .ex-name { font-size: 1.3rem; font-weight: 800; margin-bottom: 2px; color: #fff; }
+    .ex-target { font-size: 1rem; font-weight: 700; color: var(--green); margin-bottom: 10px; }
 
-    /* Timer / Compteur */
-    .timer-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 14px; }
-    .timer-mode { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-    .mode-work { color: var(--green); }
-    .mode-rest { color: var(--orange); }
-    .timer-digits { font-size: 2.8rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; line-height: 1.1; margin-bottom: 10px; }
-    .timer-progress { width: 100%; height: 6px; background: var(--card-light); border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
-    .timer-bar { height: 100%; width: 100%; background: var(--green); transition: width 0.25s linear, background 0.3s; }
-    .timer-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    /* Visual Demo Box (Canvas 60fps) */
+    .demo-box { background: #080c14; border: 1px solid #26334d; border-radius: 14px; padding: 10px; margin-bottom: 12px; }
+    .demo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; flex-wrap: wrap; }
+    .phase-pills { display: flex; gap: 5px; }
+    .phase-btn { background: var(--card-light); color: var(--muted); border: 1px solid var(--border); padding: 5px 10px; border-radius: 7px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .phase-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .muscle-tag { font-size: 0.72rem; font-weight: 700; color: #fca5a5; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); padding: 4px 8px; border-radius: 7px; }
+    .canvas-wrap { width: 100%; border-radius: 10px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #131c2e 0%, #080c14 100%); border: 1px solid #1e293b; }
+    canvas#demo-canvas { display: block; width: 100%; height: 175px; }
+    .demo-caption { text-align: center; font-size: 0.78rem; color: var(--green); font-weight: 700; margin-top: 7px; }
 
-    /* Buttons */
-    button { border: none; border-radius: 10px; padding: 10px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: transform 0.1s, opacity 0.2s; }
-    button:active { transform: scale(0.97); }
+    .ex-tip { font-size: 0.85rem; color: var(--muted); background: rgba(0,0,0,0.25); padding: 10px 12px; border-radius: 10px; border-left: 3px solid var(--blue); margin-bottom: 14px; }
+
+    .timer-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; margin-bottom: 14px; }
+    .timer-mode { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; color: var(--green); }
+    .timer-mode.rest { color: var(--orange); }
+    .timer-digits { font-size: 2.5rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; margin-bottom: 8px; }
+    .timer-progress { width: 100%; height: 6px; background: var(--card-light); border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+    .timer-bar { height: 100%; width: 100%; background: var(--green); transition: width 0.25s linear; }
+    .timer-actions { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+
+    button { border: none; border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+    button:active { opacity: 0.8; }
     .btn-primary { background: var(--green); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-orange { background: var(--orange); color: #000; }
     .btn-ghost { background: var(--card-light); color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
-
     .nav-ex { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 8px; }
 
-    /* Exercise List */
     .ex-item { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 12px; background: var(--card-light); margin-bottom: 8px; border: 1px solid transparent; cursor: pointer; }
     .ex-item.current { border-color: var(--blue); background: rgba(59, 130, 246, 0.1); }
     .ex-item.completed { opacity: 0.55; }
-    .ex-item-left { display: flex; align-items: center; gap: 10px; }
+    .ex-item-left { display: flex; align-items: center; gap: 10px; pointer-events: none; }
     .ex-num { width: 26px; height: 26px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; color: var(--muted); flex-shrink: 0; }
     .ex-item.completed .ex-num { background: var(--green); color: #fff; }
     .ex-item-title { font-weight: 700; font-size: 0.92rem; }
     .ex-item-sub { font-size: 0.78rem; color: var(--muted); }
 
-    /* Macros */
     .macro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .macro-box { background: var(--card-light); padding: 10px 12px; border-radius: 12px; }
     .macro-top { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 6px; font-weight: 600; }
     .bar-bg { background: var(--bg); height: 7px; border-radius: 4px; overflow: hidden; }
     .bar-fill { height: 100%; transition: width 0.3s ease; }
 
-    .meal-card { background: var(--card-light); border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--border); }
-    .meal-head { display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-    .meal-left { display: flex; align-items: center; gap: 10px; }
-    .meal-left input { width: 20px; height: 20px; accent-color: var(--green); }
+    .meal-card { background: var(--card-light); border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--border); cursor: pointer; }
+    .meal-head { display: flex; align-items: center; gap: 10px; pointer-events: none; }
+    .meal-check { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: bold; flex-shrink: 0; }
+    .meal-card.checked .meal-check { background: var(--green); border-color: var(--green); color: #fff; }
     .meal-title { font-weight: 700; font-size: 0.95rem; }
+    .meal-card.checked .meal-title { text-decoration: line-through; color: var(--muted); }
     .meal-macros { font-size: 0.75rem; color: var(--green); font-weight: 600; }
-    .meal-details { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+    .meal-details { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); pointer-events: none; }
     .meal-details li { margin-left: 16px; margin-bottom: 2px; }
 
-    /* Logs Table */
     .form-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px; margin-bottom: 12px; }
     input[type="number"] { background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 10px; width: 100%; font-size: 0.9rem; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { padding: 10px 6px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 600; }
 
-    /* Bottom Navigation */
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(18, 24, 38, 0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0 max(10px, env(safe-area-inset-bottom)); z-index: 100; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #121826; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; }
     .nav-btn { background: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.75rem; font-weight: 600; padding: 4px 16px; }
     .nav-btn.active { color: var(--blue); }
+    .nav-btn span { pointer-events: none; }
     .nav-icon { font-size: 1.25rem; }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
@@ -126,56 +116,70 @@
     <span class="badge" id="streak-badge">0 / 7 séances</span>
   </header>
 
-  <!-- ONGLET 1 : SÉANCE GUIDÉE -->
+  <!-- ONGLET 1 : SEANCE -->
   <div id="tab-workout" class="tab-content active">
     <div class="days-scroll" id="day-pills"></div>
 
     <div class="card">
       <div class="session-header">
         <div>
-          <div class="session-title" id="w-title">Lundi — Pecs (Volume)</div>
-          <div class="session-meta" id="w-meta">4 tours • Repos 1m30 entre les tours</div>
+          <div class="session-title" id="w-title">Lundi — Pecs</div>
+          <div class="session-meta" id="w-meta">4 tours • 25 min</div>
         </div>
-        <button class="btn-ghost btn-sm" id="btn-complete-day" onclick="toggleDayDone()">Valider séance</button>
+        <button type="button" class="btn-ghost btn-sm" id="btn-complete-day" data-action="toggle-day">Valider séance</button>
       </div>
 
-      <!-- CARTE EXERCICE ACTIF + COMPTEUR -->
       <div class="spotlight">
         <div class="spot-top">
           <span class="step-tag" id="ex-step">Exercice 1 / 4</span>
           <div class="round-control">
             <span>Tour</span>
-            <button class="round-btn" onclick="changeRound(-1)">-</button>
+            <button type="button" class="round-btn" data-action="round-minus">-</button>
             <span id="round-display" style="color:var(--green);">1 / 4</span>
-            <button class="round-btn" onclick="changeRound(1)">+</button>
+            <button type="button" class="round-btn" data-action="round-plus">+</button>
           </div>
         </div>
 
         <div class="ex-name" id="ex-name">Pompes tempo lent</div>
         <div class="ex-target" id="ex-target">12 à 15 répétitions</div>
-        <div class="ex-tip" id="ex-tip">3 sec à la descente, 1 sec en bas, poussée explosive. Coudes à 45° du buste.</div>
 
-        <!-- COMPTEUR / CHRONO -->
+        <!-- DEMONSTRATION ANATOMIQUE ANIMEE 60FPS -->
+        <div class="demo-box">
+          <div class="demo-header">
+            <div class="phase-pills">
+              <button type="button" class="phase-btn active" id="btn-phase-auto" data-action="set-phase" data-phase="auto">▶ Mouvement</button>
+              <button type="button" class="phase-btn" id="btn-phase-1" data-action="set-phase" data-phase="1">1. Départ</button>
+              <button type="button" class="phase-btn" id="btn-phase-2" data-action="set-phase" data-phase="2">2. Bas / Effort</button>
+            </div>
+            <span class="muscle-tag" id="muscle-target">Zone : Pectoraux</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="demo-canvas" width="640" height="310"></canvas>
+          </div>
+          <div class="demo-caption" id="demo-caption">Descente contrôlée (3s) • Coudes à 45°</div>
+        </div>
+
+        <div class="ex-tip" id="ex-tip">3 sec à la descente, 1 sec en bas, poussée explosive.</div>
+
         <div class="timer-panel">
-          <div class="timer-mode mode-work" id="timer-mode">COMPTEUR EFFORT / REPOS</div>
+          <div class="timer-mode" id="timer-mode">COMPTEUR EFFORT / REPOS</div>
           <div class="timer-digits" id="timer-display">01:30</div>
           <div class="timer-progress"><div class="timer-bar" id="timer-bar"></div></div>
           <div class="timer-actions">
-            <button class="btn-primary" id="btn-start-ex" onclick="startExerciseOrRest()">▶ Lancer</button>
-            <button class="btn-ghost" onclick="togglePause()">⏸ Pause</button>
-            <button class="btn-orange" onclick="startTimer(60, 'REPOS (1 MIN)', true)">Repos 1m</button>
-            <button class="btn-orange" onclick="startTimer(90, 'REPOS (1M30)', true)">Repos 1m30</button>
+            <button type="button" class="btn-primary" id="btn-start-ex" data-action="start-ex">▶ Lancer</button>
+            <button type="button" class="btn-ghost" id="btn-pause" data-action="toggle-pause">⏸ Pause</button>
+            <button type="button" class="btn-orange" data-action="start-rest" data-sec="60">Repos 1m</button>
+            <button type="button" class="btn-orange" data-action="start-rest" data-sec="90">Repos 1m30</button>
           </div>
         </div>
 
         <div class="nav-ex">
-          <button class="btn-ghost" onclick="prevEx()">← Préc.</button>
-          <button class="btn-blue" onclick="finishCurrentEx()">✓ Fait & Suivant</button>
-          <button class="btn-ghost" onclick="nextEx()">Suiv. →</button>
+          <button type="button" class="btn-ghost" data-action="prev-ex">← Préc.</button>
+          <button type="button" class="btn-blue" data-action="finish-ex">✓ Fait & Suivant</button>
+          <button type="button" class="btn-ghost" data-action="next-ex">Suiv. →</button>
         </div>
       </div>
 
-      <!-- LISTE DES EXERCICES DU JOUR -->
       <div style="font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Programme de la séance</div>
       <div id="ex-list"></div>
     </div>
@@ -187,9 +191,9 @@
       <div class="session-header">
         <div>
           <div class="session-title">Macros du jour</div>
-          <div class="session-meta">Objectif : 2 320 kcal • 2.2g protéines/kg</div>
+          <div class="session-meta">Objectif : 2 320 kcal • 138g protéines</div>
         </div>
-        <button class="btn-ghost btn-sm" onclick="resetMeals()">Nouveau jour</button>
+        <button type="button" class="btn-ghost btn-sm" data-action="reset-meals">Nouveau jour</button>
       </div>
 
       <div class="macro-grid">
@@ -223,14 +227,14 @@
           <div class="session-title">Mensurations & Records</div>
           <div class="session-meta">Pèse-toi le matin à jeun 1x / semaine</div>
         </div>
-        <button class="btn-ghost btn-sm" onclick="copyMarkdown()">Copier MD</button>
+        <button type="button" class="btn-ghost btn-sm" data-action="copy-md">Copier MD</button>
       </div>
 
       <div class="form-row">
         <input type="number" step="0.1" id="in-w" placeholder="Poids (kg)" />
         <input type="number" step="0.5" id="in-waist" placeholder="Taille (cm)" />
         <input type="number" id="in-p" placeholder="Max pompes" />
-        <button class="btn-primary" onclick="addLog()">+</button>
+        <button type="button" class="btn-primary" data-action="add-log">+</button>
       </div>
 
       <table>
@@ -242,426 +246,1019 @@
     </div>
   </div>
 
-  <!-- NAVIGATION BASSE -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('workout', this)">
+    <button type="button" class="nav-btn active" data-action="switch-tab" data-tab="workout">
       <span class="nav-icon">💪</span>
       <span>Séance</span>
     </button>
-    <button class="nav-btn" onclick="switchTab('nutrition', this)">
+    <button type="button" class="nav-btn" data-action="switch-tab" data-tab="nutrition">
       <span class="nav-icon">🥗</span>
       <span>Nutrition</span>
     </button>
-    <button class="nav-btn" onclick="switchTab('progress', this)">
+    <button type="button" class="nav-btn" data-action="switch-tab" data-tab="progress">
       <span class="nav-icon">📈</span>
       <span>Suivi</span>
     </button>
   </nav>
 
   <script>
-    const PROGRAM = [
-      {
-        day: 'Lun', title: 'Lundi — Pecs (Volume & Tension)', rounds: 4, restSec: 90,
-        meta: '4 tours • 25 min • Repos 1m30 entre chaque tour',
-        exercises: [
-          { name: 'Pompes tempo lent', target: '12 à 15 répétitions', sec: 0, tip: '3 sec à la descente, 1 sec de pause poitrine au ras du sol, remonte explosif. Coudes à 45°.' },
-          { name: 'Pompes piquées (Pike)', target: '8 à 10 répétitions', sec: 0, tip: 'Fesses hautes en V inversé, descends la tête vers le tapis pour cibler le haut des pecs.' },
-          { name: 'Pompes mains serrées', target: '10 à 12 répétitions', sec: 0, tip: 'Mains largeur épaules ou en diamant, garde les coudes proches des côtes.' },
-          { name: 'Gainage planche haute', target: '30 secondes', sec: 30, tip: 'Épaules exactement au-dessus des poignets, contracte fort les abdos et les fessiers.' }
-        ]
-      },
-      {
-        day: 'Mar', title: 'Mardi — Abdos & Transverse', rounds: 4, restSec: 60,
-        meta: '4 tours • 20 min • Repos 1m00 entre chaque tour',
-        exercises: [
-          { name: 'Relevés de bassin au sol', target: '15 répétitions', sec: 0, tip: 'Allongé sur le dos, plaque les lombaires au tapis et décolle uniquement le bas du dos.' },
-          { name: 'Hollow Body Hold', target: '30 secondes', sec: 30, tip: 'Bras tendus derrière la tête et jambes à 15 cm du sol. Le bas du dos ne doit jamais décoller.' },
-          { name: 'Prone Y-T-W au sol', target: '15 répétitions', sec: 0, tip: 'Allongé sur le ventre, lève les bras en Y, T puis W pour renforcer la posture et ouvrir le torse.' },
-          { name: 'Stomach Vacuum', target: '3 x 15 secondes', sec: 15, tip: 'Expire tout l’air des poumons puis rentre le nombril au maximum vers la colonne.' }
-        ]
-      },
-      {
-        day: 'Mer', title: 'Mercredi — Pecs (Intensité)', rounds: 4, restSec: 90,
-        meta: '4 tours • 25 min • Repos 1m30 entre chaque tour',
-        exercises: [
-          { name: 'Pompes archers', target: '6 à 8 reps (alternées)', sec: 0, tip: 'Mains très larges : fléchis un bras en gardant l’autre tendu sur le côté, puis alterne.' },
-          { name: 'Pompes larges', target: '10 à 12 répétitions', sec: 0, tip: 'Mains plus larges que les épaules, descends profondément pour étirer les pectoraux.' },
-          { name: 'Max pompes classiques', target: 'Max propre (-2 reps échec)', sec: 0, tip: 'Enchaîne des pompes strictes sans creuser le dos. Arrête-toi 2 reps avant l’échec complet.' },
-          { name: 'Gainage latéral', target: '45 sec par côté', sec: 45, tip: 'Sur l’avant-bras, corps parfaitement aligné, ne laisse pas tomber la hanche vers le sol.' }
-        ]
-      },
-      {
-        day: 'Jeu', title: 'Jeudi — Bas du corps & Cardio', rounds: 4, restSec: 60,
-        meta: '4 tours • 20 min • Repos 1m00 entre chaque tour',
-        exercises: [
-          { name: 'Squats poids du corps', target: '20 répétitions', sec: 0, tip: 'Pieds largeur épaules, descends les hanches sous les genoux en gardant le buste fier.' },
-          { name: 'Fentes arrière', target: '12 reps par jambe', sec: 0, tip: 'Fais un grand pas en arrière, le genou arrière frôle le tapis sans taper.' },
-          { name: 'Mountain Climbers lents', target: '30 secondes', sec: 30, tip: 'En position de pompe, ramène lentement chaque genou vers la poitrine en contractant les abdos.' },
-          { name: 'Ponts fessiers (Glute Bridge)', target: '20 répétitions', sec: 0, tip: 'Allongé sur le dos, pousse dans les talons et contracte fort les fessiers 1 sec en haut.' }
-        ]
-      },
-      {
-        day: 'Ven', title: 'Vendredi — Pecs & Abdos Finition', rounds: 3, restSec: 60,
-        meta: '3 tours • 25 min • Enchaîne les exercices avec 1m00 de repos',
-        exercises: [
-          { name: 'Pompes tempo 3s', target: '12 répétitions', sec: 0, tip: 'Contrôle total sur la descente (3 secondes) pour maximiser la congestion des pecs.' },
-          { name: 'Crunchs inversés', target: '15 répétitions', sec: 0, tip: 'Ramène les genoux vers le front en enroulant le bassin, ne tire pas avec l’élan.' },
-          { name: 'Pompes piquées', target: '10 répétitions', sec: 0, tip: 'Focus sur le faisceau claviculaire (haut des pectoraux).' },
-          { name: 'Bicycle Crunchs lents', target: '20 répétitions (10/côté)', sec: 0, tip: 'Amène l’épaule vers le genou opposé lentement, sans tirer sur la nuque.' },
-          { name: 'Finisher : Max pompes', target: '1 série maximale', sec: 0, tip: 'Dernier effort de la semaine sur les pecs : donne tout en gardant le gainage.' }
-        ]
-      },
-      {
-        day: 'Sam', title: 'Samedi — Posture & Taille fine', rounds: 4, restSec: 60,
-        meta: '4 tours • 20 min • Repos 1m00 entre chaque tour',
-        exercises: [
-          { name: 'Superman avec tirage', target: '15 répétitions', sec: 0, tip: 'Décolle le buste du tapis et tire les coudes vers les côtes en serrant les omoplates.' },
-          { name: 'Bird-Dog lent', target: '12 reps (6 par côté)', sec: 0, tip: 'À quatre pattes, tends bras et jambe opposés et maintiens l’équilibre 2 sec en haut.' },
-          { name: 'Planche RKC (Haute tension)', target: '30 secondes', sec: 30, tip: 'Contracte simultanément abdos, fessiers et quadriceps à 100 % pendant 30 sec.' },
-          { name: 'Stomach Vacuum', target: '3 x 15 secondes', sec: 15, tip: 'Rentre le ventre au maximum pour affiner le tour de taille (muscle transverse).' }
-        ]
-      },
-      {
-        day: 'Dim', title: 'Dimanche — Mobilité & Récupération', rounds: 2, restSec: 30,
-        meta: '2 passages • 15 min • Respiration lente et profonde',
-        exercises: [
-          { name: 'Étirement Pecs au sol', target: '45 sec par côté', sec: 45, tip: 'Allongé sur le ventre, bras tendu à 90° sur le côté, pivote doucement le buste pour ouvrir le pec.' },
-          { name: 'Posture du Cobra', target: '45 secondes', sec: 45, tip: 'Bassin au sol, pousse sur les mains pour étirer les abdominaux et ouvrir la cage thoracique.' },
-          { name: 'Mobilité poignets & épaules', target: '60 secondes', sec: 60, tip: 'Rotations douces des poignets et étirement des avant-bras au sol.' }
-        ]
-      }
-    ];
-
-    const MEALS = [
-      { id: 'm1', name: 'Petit-déjeuner', macros: '590 kcal • 28g P • 74g G • 20g L', items: ['3 œufs entiers (215 kcal)', '75g flocons d’avoine (280 kcal)', '1 banane moyenne (95 kcal)'], kcal: 590, p: 28, c: 74, f: 20 },
-      { id: 'm2', name: 'Déjeuner', macros: '710 kcal • 46g P • 102g G • 13g L', items: ['150g blanc de poulet cru (165 kcal)', '100g riz basmati cru (350 kcal)', '200g légumes verts + 1 c.s huile d’olive (140 kcal)', '1 pomme ou kiwi (55 kcal)'], kcal: 710, p: 46, c: 102, f: 13 },
-      { id: 'm3', name: 'Collation (Pré/Post séance)', macros: '310 kcal • 20g P • 13g G • 20g L', items: ['200g fromage blanc 3% (140 kcal)', '20g d’amandes (115 kcal)', '1 carré chocolat noir 70% (55 kcal)'], kcal: 310, p: 20, c: 13, f: 20 },
-      { id: 'm4', name: 'Dîner', macros: '710 kcal • 44g P • 103g G • 13.5g L', items: ['120g dinde ou cabillaud cru (125 kcal)', '100g lentilles vertes cuites (115 kcal)', '100g pâtes complètes crues (345 kcal)', '200g légumes + 1 c.s huile d’olive (125 kcal)'], kcal: 710, p: 44, c: 103, f: 13.5 }
-    ];
-
-    // Détecte le jour actuel (0 = Lundi ... 6 = Dimanche)
-    const jsDay = new Date().getDay();
-    const todayIdx = jsDay === 0 ? 6 : jsDay - 1;
-
-    let state = JSON.parse(localStorage.getItem('coachAppV2')) || {
-      dayIdx: todayIdx,
-      exIdx: 0,
-      round: 1,
-      doneEx: {},
-      doneDays: {},
-      meals: {},
-      logs: [{ date: 'Départ', w: '63.0', waist: '-', p: '15' }]
-    };
-
-    function save() { localStorage.setItem('coachAppV2', JSON.stringify(state)); }
-
-    // Audio Bip (Web Audio API sans fichier externe)
-    let audioCtx = null;
-    function beep(freq = 880, duration = 0.15) {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.frequency.value = freq;
-        osc.type = 'sine';
-        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {}
-    }
-
-    // Timer Logic
-    let timerInterval = null;
-    let totalSeconds = 90;
-    let remainingSeconds = 90;
-    let isPaused = false;
-    let isRestTimer = false;
-
-    function updateTimerUI() {
-      const m = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
-      const s = String(remainingSeconds % 60).padStart(2, '0');
-      document.getElementById('timer-display').textContent = `${m}:${s}`;
-      const pct = totalSeconds > 0 ? (remainingSeconds / totalSeconds) * 100 : 0;
-      const bar = document.getElementById('timer-bar');
-      bar.style.width = pct + '%';
-      bar.style.background = isRestTimer ? 'var(--orange)' : 'var(--green)';
-    }
-
-    function startTimer(sec, label, rest = false) {
-      clearInterval(timerInterval);
-      totalSeconds = sec;
-      remainingSeconds = sec;
-      isPaused = false;
-      isRestTimer = rest;
-      const modeEl = document.getElementById('timer-mode');
-      modeEl.textContent = label;
-      modeEl.className = 'timer-mode ' + (rest ? 'mode-rest' : 'mode-work');
-      beep(660, 0.1);
-      updateTimerUI();
-
-      timerInterval = setInterval(() => {
-        if (isPaused) return;
-        remainingSeconds--;
-        if (remainingSeconds <= 3 && remainingSeconds > 0) beep(600, 0.1);
-        if (remainingSeconds <= 0) {
-          remainingSeconds = 0;
-          updateTimerUI();
-          clearInterval(timerInterval);
-          beep(1046, 0.4);
-          modeEl.textContent = rest ? 'REPOS TERMINÉ — C’EST REPARTI !' : 'TEMPS ÉCOULÉ — BRAVO !';
-          return;
+    (function() {
+      const PROGRAM = [
+        {
+          day: 'Lun', title: 'Lundi — Pecs (Volume & Tension)', rounds: 4, restSec: 90,
+          meta: '4 tours • 25 min • Repos 1m30 entre chaque tour',
+          exercises: [
+            { name: 'Pompes tempo lent', target: '12 à 15 répétitions', sec: 0, anim: 'pushup_tempo', muscle: 'Pectoraux (Volume)', tip: '3 sec à la descente, 1 sec de pause poitrine au ras du sol, remonte explosif. Coudes à 45°.' },
+            { name: 'Pompes piquées (Pike)', target: '8 à 10 répétitions', sec: 0, anim: 'pike', muscle: 'Haut des Pecs & Épaules', tip: 'Fesses hautes en V inversé, descends le sommet du crâne vers le tapis pour cibler le haut des pecs.' },
+            { name: 'Pompes mains serrées', target: '10 à 12 répétitions', sec: 0, anim: 'pushup_close', muscle: 'Intérieur Pecs & Triceps', tip: 'Mains largeur épaules ou en diamant, garde les coudes proches des côtes.' },
+            { name: 'Gainage planche haute', target: '30 secondes', sec: 30, anim: 'plank_high', muscle: 'Abdos & Gainage', tip: 'Épaules exactement au-dessus des poignets, contracte fort les abdos et les fessiers.' }
+          ]
+        },
+        {
+          day: 'Mar', title: 'Mardi — Abdos & Transverse', rounds: 4, restSec: 60,
+          meta: '4 tours • 20 min • Repos 1m00 entre chaque tour',
+          exercises: [
+            { name: 'Relevés de bassin au sol', target: '15 répétitions', sec: 0, anim: 'rev_crunch', muscle: 'Bas des Abdos', tip: 'Allongé sur le dos, plaque les lombaires au tapis et décolle uniquement le bas du dos.' },
+            { name: 'Hollow Body Hold', target: '30 secondes', sec: 30, anim: 'hollow', muscle: 'Sangle Abdominale', tip: 'Bras tendus derrière la tête et jambes à 15 cm du sol. Le bas du dos ne doit jamais décoller.' },
+            { name: 'Prone Y-T-W au sol', target: '15 répétitions', sec: 0, anim: 'ytw', muscle: 'Haut du Dos & Posture', tip: 'Allongé sur le ventre, lève les bras en Y, T puis W pour renforcer la posture.' },
+            { name: 'Stomach Vacuum', target: '3 x 15 secondes', sec: 15, anim: 'vacuum', muscle: 'Transverse (Taille fine)', tip: 'Expire tout l’air des poumons puis rentre le nombril au maximum vers la colonne.' }
+          ]
+        },
+        {
+          day: 'Mer', title: 'Mercredi — Pecs (Intensité)', rounds: 4, restSec: 90,
+          meta: '4 tours • 25 min • Repos 1m30 entre chaque tour',
+          exercises: [
+            { name: 'Pompes archers', target: '6 à 8 reps (alternées)', sec: 0, anim: 'archer', muscle: 'Pectoraux (Force)', tip: 'Mains très larges : fléchis un bras en gardant l’autre tendu sur le côté, puis alterne.' },
+            { name: 'Pompes larges', target: '10 à 12 répétitions', sec: 0, anim: 'pushup_wide', muscle: 'Extérieur des Pecs', tip: 'Mains plus larges que les épaules, descends profondément pour étirer les pectoraux.' },
+            { name: 'Max pompes classiques', target: 'Max propre (-2 reps échec)', sec: 0, anim: 'pushup_std', muscle: 'Pectoraux complets', tip: 'Enchaîne des pompes strictes sans creuser le dos. Arrête-toi 2 reps avant l’échec.' },
+            { name: 'Gainage latéral', target: '45 sec par côté', sec: 45, anim: 'sideplank', muscle: 'Obliques & Taille', tip: 'Sur l’avant-bras, corps parfaitement aligné, ne laisse pas tomber la hanche.' }
+          ]
+        },
+        {
+          day: 'Jeu', title: 'Jeudi — Bas du corps & Cardio', rounds: 4, restSec: 60,
+          meta: '4 tours • 20 min • Repos 1m00 entre chaque tour',
+          exercises: [
+            { name: 'Squats poids du corps', target: '20 répétitions', sec: 0, anim: 'squat', muscle: 'Quadriceps & Fessiers', tip: 'Pieds largeur épaules, descends les hanches sous les genoux en gardant le buste fier.' },
+            { name: 'Fentes arrière', target: '12 reps par jambe', sec: 0, anim: 'lunge', muscle: 'Jambes & Fessiers', tip: 'Fais un grand pas en arrière, le genou arrière frôle le tapis sans taper.' },
+            { name: 'Mountain Climbers lents', target: '30 secondes', sec: 30, anim: 'climber', muscle: 'Abdos & Cardio', tip: 'En position de pompe, ramène lentement chaque genou vers la poitrine.' },
+            { name: 'Ponts fessiers (Glute Bridge)', target: '20 répétitions', sec: 0, anim: 'bridge', muscle: 'Fessiers & Lombaires', tip: 'Allongé sur le dos, pousse dans les talons et contracte fort les fessiers 1 sec en haut.' }
+          ]
+        },
+        {
+          day: 'Ven', title: 'Vendredi — Pecs & Abdos Finition', rounds: 3, restSec: 60,
+          meta: '3 tours • 25 min • Repos 1m00',
+          exercises: [
+            { name: 'Pompes tempo 3s', target: '12 répétitions', sec: 0, anim: 'pushup_tempo', muscle: 'Pectoraux (Congestion)', tip: 'Contrôle total sur la descente (3 secondes) pour maximiser la congestion.' },
+            { name: 'Crunchs inversés', target: '15 répétitions', sec: 0, anim: 'rev_crunch', muscle: 'Abdos inférieurs', tip: 'Ramène les genoux vers le front en enroulant le bassin.' },
+            { name: 'Pompes piquées', target: '10 répétitions', sec: 0, anim: 'pike', muscle: 'Haut des Pecs', tip: 'Focus sur le faisceau claviculaire (haut des pectoraux).' },
+            { name: 'Bicycle Crunchs lents', target: '20 répétitions (10/côté)', sec: 0, anim: 'bicycle', muscle: 'Abdos & Obliques', tip: 'Amène l’épaule vers le genou opposé lentement, sans tirer sur la nuque.' },
+            { name: 'Finisher : Max pompes', target: '1 série maximale', sec: 0, anim: 'pushup_std', muscle: 'Pectoraux (Échec)', tip: 'Dernier effort de la semaine sur les pecs : donne tout en gardant le gainage.' }
+          ]
+        },
+        {
+          day: 'Sam', title: 'Samedi — Posture & Taille fine', rounds: 4, restSec: 60,
+          meta: '4 tours • 20 min • Repos 1m00 entre chaque tour',
+          exercises: [
+            { name: 'Superman avec tirage', target: '15 répétitions', sec: 0, anim: 'superman', muscle: 'Dos & Omoplates', tip: 'Décolle le buste du tapis et tire les coudes vers les côtes en serrant les omoplates.' },
+            { name: 'Bird-Dog lent', target: '12 reps (6 par côté)', sec: 0, anim: 'birddog', muscle: 'Gainage profond & Dos', tip: 'À quatre pattes, tends bras et jambe opposés et maintiens 2 sec en haut.' },
+            { name: 'Planche RKC (Haute tension)', target: '30 secondes', sec: 30, anim: 'plank_rkc', muscle: 'Abdos Haute Tension', tip: 'Contracte simultanément abdos, fessiers et quadriceps à 100 % pendant 30 sec.' },
+            { name: 'Stomach Vacuum', target: '3 x 15 secondes', sec: 15, anim: 'vacuum', muscle: 'Transverse (Ventre plat)', tip: 'Rentre le ventre au maximum pour affiner le tour de taille.' }
+          ]
+        },
+        {
+          day: 'Dim', title: 'Dimanche — Mobilité & Récupération', rounds: 2, restSec: 30,
+          meta: '2 passages • 15 min • Respiration lente',
+          exercises: [
+            { name: 'Étirement Pecs au sol', target: '45 sec par côté', sec: 45, anim: 'chest_stretch', muscle: 'Ouverture Pectoraux', tip: 'Allongé sur le ventre, bras tendu à 90° sur le côté, pivote doucement le buste.' },
+            { name: 'Posture du Cobra', target: '45 secondes', sec: 45, anim: 'cobra', muscle: 'Étirement Abdos', tip: 'Bassin au sol, pousse sur les mains pour étirer les abdominaux.' },
+            { name: 'Mobilité poignets & épaules', target: '60 secondes', sec: 60, anim: 'wrist', muscle: 'Articulations Poignets', tip: 'Rotations douces des poignets et étirement des avant-bras au sol.' }
+          ]
         }
-        updateTimerUI();
-      }, 1000);
-    }
+      ];
 
-    function startExerciseOrRest() {
-      const session = PROGRAM[state.dayIdx];
-      const ex = session.exercises[state.exIdx];
-      if (ex.sec > 0) {
-        startTimer(ex.sec, `EFFORT : ${ex.name.toUpperCase()}`, false);
-      } else {
-        startTimer(session.restSec, `REPOS ENTRE SÉRIES`, true);
+      const MEALS = [
+        { id: 'm1', name: 'Petit-déjeuner', macros: '590 kcal • 28g P • 74g G • 20g L', items: ['3 œufs entiers (215 kcal)', '75g flocons d’avoine (280 kcal)', '1 banane moyenne (95 kcal)'], kcal: 590, p: 28, c: 74, f: 20 },
+        { id: 'm2', name: 'Déjeuner', macros: '710 kcal • 46g P • 102g G • 13g L', items: ['150g blanc de poulet cru (165 kcal)', '100g riz basmati cru (350 kcal)', '200g légumes verts + 1 c.s huile d’olive (140 kcal)', '1 pomme ou kiwi (55 kcal)'], kcal: 710, p: 46, c: 102, f: 13 },
+        { id: 'm3', name: 'Collation (Pré/Post séance)', macros: '310 kcal • 20g P • 13g G • 20g L', items: ['200g fromage blanc 3% (140 kcal)', '20g d’amandes (115 kcal)', '1 carré chocolat noir 70% (55 kcal)'], kcal: 310, p: 20, c: 13, f: 20 },
+        { id: 'm4', name: 'Dîner', macros: '710 kcal • 44g P • 103g G • 13.5g L', items: ['120g dinde ou cabillaud cru (125 kcal)', '100g lentilles vertes cuites (115 kcal)', '100g pâtes complètes crues (345 kcal)', '200g légumes + 1 c.s huile d’olive (125 kcal)'], kcal: 710, p: 44, c: 103, f: 13.5 }
+      ];
+
+      const jsDay = new Date().getDay();
+      const todayIdx = jsDay === 0 ? 6 : jsDay - 1;
+
+      const defaultState = {
+        dayIdx: todayIdx,
+        exIdx: 0,
+        round: 1,
+        doneEx: {},
+        doneDays: {},
+        meals: {},
+        logs: [{ date: 'Départ', w: '63.0', waist: '-', p: '15' }]
+      };
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem('coachAppV5');
+          return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : defaultState;
+        } catch (e) {
+          return defaultState;
+        }
       }
-    }
 
-    function togglePause() {
-      isPaused = !isPaused;
-    }
+      let state = loadState();
+      let phaseMode = 'auto';
 
-    // Workout Navigation
-    function selectDay(idx) {
-      state.dayIdx = idx;
-      state.exIdx = 0;
-      state.round = 1;
-      clearInterval(timerInterval);
-      const session = PROGRAM[idx];
-      const firstEx = session.exercises[0];
-      totalSeconds = firstEx.sec > 0 ? firstEx.sec : session.restSec;
-      remainingSeconds = totalSeconds;
-      isRestTimer = firstEx.sec === 0;
-      document.getElementById('timer-mode').textContent = firstEx.sec > 0 ? 'PRÊT POUR L’EFFORT' : 'CHRONO DE REPOS';
-      updateTimerUI();
-      save();
-      renderWorkout();
-    }
+      function save() {
+        try { window.localStorage.setItem('coachAppV5', JSON.stringify(state)); } catch (e) {}
+      }
 
-    function selectEx(idx) {
-      state.exIdx = idx;
-      clearInterval(timerInterval);
-      const session = PROGRAM[state.dayIdx];
-      const ex = session.exercises[idx];
-      totalSeconds = ex.sec > 0 ? ex.sec : session.restSec;
-      remainingSeconds = totalSeconds;
-      isRestTimer = ex.sec === 0;
-      document.getElementById('timer-mode').textContent = ex.sec > 0 ? `DURÉE : ${ex.sec} SEC` : 'CHRONO DE REPOS';
-      updateTimerUI();
-      save();
-      renderWorkout();
-    }
+      // =========================================================
+      // MOTEUR D'ANIMATION ANATOMIQUE 60FPS (CANVAS)
+      // =========================================================
+      const canvas = document.getElementById('demo-canvas');
+      const ctx = canvas.getContext('2d');
 
-    function prevEx() {
-      if (state.exIdx > 0) selectEx(state.exIdx - 1);
-    }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
 
-    function nextEx() {
-      const max = PROGRAM[state.dayIdx].exercises.length - 1;
-      if (state.exIdx < max) selectEx(state.exIdx + 1);
-    }
+      function drawMat() {
+        // Grille perspective légère
+        ctx.strokeStyle = 'rgba(59, 130, 246, 0.08)';
+        ctx.lineWidth = 1;
+        for (let x = 60; x <= 580; x += 40) {
+          ctx.beginPath(); ctx.moveTo(x, 252); ctx.lineTo(x - (x - 320) * 0.15, 295); ctx.stroke();
+        }
+        // Tapis de sol
+        const grad = ctx.createLinearGradient(50, 246, 50, 260);
+        grad.addColorStop(0, '#2563eb');
+        grad.addColorStop(1, '#1e3a8a');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(55, 246, 530, 12, 6);
+        ctx.fill();
+      }
 
-    function finishCurrentEx() {
-      const session = PROGRAM[state.dayIdx];
-      const key = `${state.dayIdx}-${state.exIdx}`;
-      state.doneEx[key] = true;
+      function drawLimb(x1, y1, x2, y2, r1, r2, color) {
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const perp = angle + Math.PI / 2;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x1 + Math.cos(perp) * r1, y1 + Math.sin(perp) * r1);
+        ctx.lineTo(x2 + Math.cos(perp) * r2, y2 + Math.sin(perp) * r2);
+        ctx.arc(x2, y2, r2, perp, perp + Math.PI);
+        ctx.lineTo(x1 - Math.cos(perp) * r1, y1 - Math.sin(perp) * r1);
+        ctx.arc(x1, y1, r1, perp + Math.PI, perp + Math.PI * 2);
+        ctx.closePath();
+        ctx.fill();
 
-      if (state.exIdx < session.exercises.length - 1) {
-        selectEx(state.exIdx + 1);
-        startTimer(20, 'TRANSITION EXERCICE SUIVANT', true);
-      } else {
-        // Fin d'un tour
-        if (state.round < session.rounds) {
-          state.round++;
-          state.exIdx = 0;
-          // Réinitialise les coches d'exercices pour le nouveau tour
-          session.exercises.forEach((_, i) => delete state.doneEx[`${state.dayIdx}-${i}`]);
-          save();
-          renderWorkout();
-          startTimer(session.restSec, `FIN DU TOUR — REPOS (${session.restSec}S)`, true);
+        // Articulation subtile
+        ctx.fillStyle = 'rgba(255,255,255,0.18)';
+        ctx.beginPath(); ctx.arc(x1, y1, r1 * 0.45, 0, Math.PI * 2); ctx.fill();
+      }
+
+      function drawHead(x, y, faceAngle) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(faceAngle || 0);
+        // Crâne
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
+        // Cheveux / Bandeau sportif
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.arc(-2, -3, 18, Math.PI * 0.85, Math.PI * 1.95); ctx.fill();
+        // Repère regard (nez/visière)
+        ctx.fillStyle = '#3b82f6';
+        ctx.beginPath(); ctx.arc(13, 3, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      function drawMuscleGlow(x, y, rx, ry, angle, intensity) {
+        if (intensity <= 0.05) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle || 0);
+        ctx.shadowColor = '#ef4444';
+        ctx.shadowBlur = 18 * intensity;
+        ctx.fillStyle = 'rgba(239, 68, 68, ' + (0.35 + 0.55 * intensity) + ')';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawArrow(x1, y1, x2, y2, color) {
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        ctx.strokeStyle = color || '#f59e0b';
+        ctx.fillStyle = color || '#f59e0b';
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - 11 * Math.cos(ang - 0.45), y2 - 11 * Math.sin(ang - 0.45));
+        ctx.lineTo(x2 - 11 * Math.cos(ang + 0.45), y2 - 11 * Math.sin(ang + 0.45));
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawBadge(text, x, y, color) {
+        ctx.font = 'bold 15px -apple-system, sans-serif';
+        const w = ctx.measureText(text).width + 20;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.beginPath(); ctx.roundRect(x - w / 2, y - 16, w, 26, 8); ctx.fill();
+        ctx.strokeStyle = color || '#3b82f6';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = color || '#fff';
+        ctx.textAlign = 'center';
+        ctx.fillText(text, x, y + 2);
+      }
+
+      let lastCaption = '';
+      function setCaption(txt) {
+        if (txt !== lastCaption) {
+          lastCaption = txt;
+          document.getElementById('demo-caption').textContent = txt;
+        }
+      }
+
+      function renderFrame(now) {
+        ctx.clearRect(0, 0, 640, 310);
+        const session = PROGRAM[state.dayIdx];
+        const ex = session.exercises[state.exIdx];
+        const anim = ex.anim;
+
+        // Calcul de t (0 = position départ, 1 = position basse/effort)
+        let t = 0;
+        let rawSec = now / 1000;
+        if (phaseMode === '1') {
+          t = 0;
+        } else if (phaseMode === '2') {
+          t = 1;
         } else {
-          state.doneDays[state.dayIdx] = true;
+          if (anim === 'pushup_tempo') {
+            // Cycle de 5s : 3s descente lente, 1s pause en bas, 1s remontée explosive
+            const c = rawSec % 5;
+            if (c < 3) t = easeInOut(c / 3);
+            else if (c < 4) t = 1;
+            else t = 1 - easeInOut((c - 4) / 1);
+          } else {
+            // Cycle fluide de 2.8s
+            t = easeInOut(0.5 - 0.5 * Math.cos(rawSec * Math.PI * 0.72));
+          }
+        }
+
+        // Dessine le tapis sauf pour le schéma anatomique du Vacuum
+        if (anim !== 'vacuum') drawMat();
+
+        // Couleurs athlète
+        const cShirt = '#1e293b';
+        const cPants = '#334155';
+        const cSkin = '#cbd5e1';
+
+        if (anim === 'pushup_std' || anim === 'pushup_tempo') {
+          const handX = 465, handY = 242;
+          const toeX = 125, toeY = 242;
+          const shX = lerp(452, 472, t), shY = lerp(118, 204, t);
+          const hipX = lerp(290, 298, t), hipY = lerp(178, 223, t);
+          const elbX = lerp(458, 412, t), elbY = lerp(180, 194, t);
+          const ang = Math.atan2(shY - hipY, shX - hipX);
+
+          // Jambes
+          drawLimb(hipX, hipY, toeX, toeY, 15, 9, cPants);
+          // Torse
+          drawLimb(hipX, hipY, shX, shY, 17, 21, cShirt);
+          // Pectoral illuminé
+          drawMuscleGlow(shX - 24 * Math.cos(ang), shY - 24 * Math.sin(ang) + 8, 22, 11, ang, 0.25 + 0.75 * t);
+          // Bras
+          drawLimb(shX, shY, elbX, elbY, 11, 9, cSkin);
+          drawLimb(elbX, elbY, handX, handY, 9, 7, cSkin);
+          // Tête
+          drawHead(shX + 34 * Math.cos(ang), shY + 34 * Math.sin(ang) - 4, ang + 0.35);
+
+          if (anim === 'pushup_tempo') {
+            const c = rawSec % 5;
+            if (phaseMode === '1') setCaption('1. Départ : Corps parfaitement aligné, bras verrouillés');
+            else if (phaseMode === '2') setCaption('2. Bas : Poitrine à 2 cm du sol (Pause 1 sec)');
+            else if (c < 3) { drawArrow(475, 95, 475, 155, '#f59e0b'); setCaption('Descente lente contrôlée (3 secondes)...'); }
+            else if (c < 4) { drawBadge('PAUSE 1s EN BAS', 465, 145, '#10b981'); setCaption('Maintien isométrique poitrine basse (1 seconde)'); }
+            else { drawArrow(475, 165, 475, 100, '#10b981'); setCaption('Poussée explosive vers le haut !'); }
+          } else {
+            if (t > 0.5) drawArrow(475, 165, 475, 105, '#10b981');
+            else drawArrow(475, 95, 475, 150, '#f59e0b');
+            setCaption(t > 0.5 ? 'Poitrine ras du sol • Coudes à 45° du buste' : 'Gainage abdos/fessiers verrouillé');
+          }
+        }
+        else if (anim === 'pike') {
+          const handX = 465, handY = 242;
+          const toeX = 165, toeY = 242;
+          const hipX = 315, hipY = lerp(82, 102, t);
+          const shX = lerp(418, 452, t), shY = lerp(158, 214, t);
+          const elbX = lerp(442, 405, t), elbY = lerp(200, 202, t);
+          const ang = Math.atan2(shY - hipY, shX - hipX);
+
+          drawLimb(hipX, hipY, toeX, toeY, 15, 9, cPants);
+          drawLimb(hipX, hipY, shX, shY, 17, 21, cShirt);
+          drawMuscleGlow(shX - 18 * Math.cos(ang), shY - 18 * Math.sin(ang), 20, 12, ang, 0.3 + 0.7 * t);
+          drawLimb(shX, shY, elbX, elbY, 11, 9, cSkin);
+          drawLimb(elbX, elbY, handX, handY, 9, 7, cSkin);
+          drawHead(shX + 30 * Math.cos(ang), shY + 30 * Math.sin(ang), ang);
+
+          drawArrow(490, 150, 505, 205, '#f59e0b');
+          setCaption(t > 0.5 ? 'Sommet du crâne vers le tapis (Haut des pecs)' : 'Bassin très haut en V inversé');
+        }
+        else if (anim === 'pushup_wide' || anim === 'pushup_close' || anim === 'archer') {
+          // Vue de face / 3-4 sur tapis
+          const isWide = anim === 'pushup_wide';
+          const isClose = anim === 'pushup_close';
+          let shiftX = 0;
+          let leftBend = t, rightBend = t;
+
+          if (anim === 'archer') {
+            const cycle = (rawSec % 4) / 4; // 0..0.5 gauche, 0.5..1 droite
+            if (phaseMode === '1') { shiftX = 0; leftBend = 0; rightBend = 0; }
+            else if (phaseMode === '2') { shiftX = -75; leftBend = 1; rightBend = 0; }
+            else if (cycle < 0.5) {
+              const s = easeInOut(Math.sin((cycle / 0.5) * Math.PI));
+              shiftX = -75 * s; leftBend = s; rightBend = 0;
+            } else {
+              const s = easeInOut(Math.sin(((cycle - 0.5) / 0.5) * Math.PI));
+              shiftX = 75 * s; leftBend = 0; rightBend = s;
+            }
+          }
+
+          const handLX = isClose ? 286 : (isWide ? 175 : 165);
+          const handRX = isClose ? 354 : (isWide ? 465 : 475);
+          const handY = 240;
+          const dropY = anim === 'archer' ? Math.max(leftBend, rightBend) * 72 : t * 76;
+          const chestX = 320 + shiftX;
+          const chestY = 122 + dropY;
+
+          // Jambes perspective arrière
+          drawLimb(chestX - 24, chestY + 25, 295, 165, 13, 8, cPants);
+          drawLimb(chestX + 24, chestY + 25, 345, 165, 13, 8, cPants);
+
+          // Torse de face
+          ctx.fillStyle = cShirt;
+          ctx.beginPath();
+          ctx.roundRect(chestX - 52, chestY - 16, 104, 54, 18);
+          ctx.fill();
+
+          // Pectoraux gauche & droit
+          drawMuscleGlow(chestX - 24, chestY + 8, 21, 14, 0, 0.25 + 0.75 * leftBend);
+          drawMuscleGlow(chestX + 24, chestY + 8, 21, 14, 0, 0.25 + 0.75 * rightBend);
+
+          // Bras gauche
+          const shLX = chestX - 48, shLY = chestY;
+          const elbLX = isClose ? lerp(276, 252, leftBend) : lerp((shLX + handLX) / 2 - 10, handLX - 26, leftBend);
+          const elbLY = lerp((shLY + handY) / 2, handY - 48, leftBend);
+          drawLimb(shLX, shLY, elbLX, elbLY, 11, 9, cSkin);
+          drawLimb(elbLX, elbLY, handLX, handY, 9, 7, cSkin);
+
+          // Bras droit
+          const shRX = chestX + 48, shRY = chestY;
+          const elbRX = isClose ? lerp(364, 388, rightBend) : lerp((shRX + handRX) / 2 + 10, handRX + 26, rightBend);
+          const elbRY = lerp((shRY + handY) / 2, handY - 48, rightBend);
+          drawLimb(shRX, shRY, elbRX, elbRY, 11, 9, cSkin);
+          drawLimb(elbRX, elbRY, handRX, handY, 9, 7, cSkin);
+
+          // Tête
+          drawHead(chestX, chestY - 26, 0);
+
+          if (anim === 'archer') {
+            setCaption(Math.abs(shiftX) > 25 ? 'Bascule le poids sur un bras, garde l’autre tendu' : 'Mains très écartées • Prêt à basculer');
+          } else if (isClose) {
+            setCaption(t > 0.5 ? 'Coudes collés aux côtes • Pression intérieur pecs' : 'Mains rapprochées sous le sternum');
+          } else {
+            setCaption(t > 0.5 ? 'Étirement profond des pectoraux en bas' : 'Prise large (1,5x largeur d’épaules)');
+          }
+        }
+        else if (anim === 'plank_high' || anim === 'plank_rkc') {
+          const isRKC = anim === 'plank_rkc';
+          const pulse = 0.5 + 0.5 * Math.sin(rawSec * 5);
+          const toeX = 125, toeY = 242;
+          const shX = isRKC ? 438 : 452, shY = isRKC ? 182 : 120;
+          const hipX = 285, hipY = isRKC ? 211 : 180;
+          const ang = Math.atan2(shY - hipY, shX - hipX);
+
+          // Ligne de référence alignement
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+          ctx.setLineDash([6, 6]);
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(115, toeY - 26); ctx.lineTo(475, shY - 26); ctx.stroke();
+          ctx.setLineDash([]);
+
+          drawLimb(hipX, hipY, toeX, toeY, 15, 9, cPants);
+          drawLimb(hipX, hipY, shX, shY, 17, 21, cShirt);
+          drawMuscleGlow((hipX + shX) / 2 - 15, (hipY + shY) / 2 + 8, 36, 11, ang, 0.4 + 0.5 * pulse);
+          drawMuscleGlow(hipX, hipY, 20, 13, ang, 0.3 + 0.5 * pulse);
+
+          if (isRKC) {
+            drawLimb(shX, shY, 432, 240, 11, 9, cSkin);
+            drawLimb(432, 240, 482, 240, 9, 7, cSkin);
+            drawArrow(460, 224, 415, 224, '#f59e0b');
+            drawArrow(145, 224, 195, 224, '#f59e0b');
+            setCaption('Contraction maximale : tire les coudes vers les orteils');
+          } else {
+            drawLimb(shX, shY, 455, 242, 11, 7, cSkin);
+            setCaption('Épaules au-dessus des poignets • Zéro creux lombaire');
+          }
+          drawHead(shX + 34 * Math.cos(ang), shY + 34 * Math.sin(ang) - 4, ang + 0.3);
+        }
+        else if (anim === 'sideplank') {
+          const elbX = 435, elbY = 240;
+          const footX = 135, footY = 240;
+          const shX = 432, shY = lerp(175, 155, t);
+          const hipX = 285, hipY = lerp(225, 196, t);
+          const ang = Math.atan2(shY - hipY, shX - hipX);
+
+          drawLimb(hipX, hipY, footX, footY, 16, 10, cPants);
+          drawLimb(hipX, hipY, shX, shY, 18, 21, cShirt);
+          drawMuscleGlow(hipX + 35, hipY + 4, 34, 11, ang, 0.3 + 0.7 * t);
+          drawLimb(shX, shY, elbX, elbY, 11, 9, cSkin);
+          drawLimb(elbX, elbY, 475, 240, 9, 7, cSkin);
+          drawLimb(shX, shY - 12, hipX + 10, hipY - 14, 9, 7, cSkin);
+          drawHead(shX + 32, shY - 8, 0);
+
+          drawArrow(285, 236, 285, 202, '#10b981');
+          setCaption(t > 0.5 ? 'Hanches poussées vers le haut • Corps aligné' : 'Appui sur l’avant-bras, pieds empilés');
+        }
+        else if (anim === 'rev_crunch') {
+          const shX = 185, shY = 232;
+          const hipX = lerp(315, 298, t), hipY = lerp(232, 192, t);
+          const kneeX = lerp(375, 275, t), kneeY = lerp(175, 145, t);
+          const footX = lerp(430, 325, t), footY = lerp(185, 132, t);
+
+          drawLimb(shX, shY, hipX, hipY, 20, 17, cShirt);
+          drawMuscleGlow(hipX - 28, hipY + 4, 28, 11, -0.2 * t, 0.3 + 0.7 * t);
+          drawLimb(hipX, hipY, kneeX, kneeY, 16, 12, cPants);
+          drawLimb(kneeX, kneeY, footX, footY, 12, 8, cPants);
+          drawLimb(shX + 10, shY + 6, 285, 242, 9, 7, cSkin);
+          drawHead(148, 224, -0.3);
+
+          drawArrow(340, 215, 295, 175, '#f59e0b');
+          setCaption(t > 0.5 ? 'Décolle le bas du dos en enroulant le bassin' : 'Lombaires plaquées au tapis, genoux fléchis');
+        }
+        else if (anim === 'hollow') {
+          const pulse = 0.5 + 0.5 * Math.sin(rawSec * 4);
+          const lowBackX = 295, lowBackY = 236;
+          const shX = lerp(205, 195, t), shY = lerp(230, 196, t);
+          const hipX = 345, hipY = lerp(232, 224, t);
+          const handX = lerp(125, 120, t), handY = lerp(234, 168, t);
+          const footX = lerp(495, 485, t), footY = lerp(236, 184, t);
+
+          drawLimb(shX, shY, lowBackX, lowBackY, 19, 17, cShirt);
+          drawLimb(lowBackX, lowBackY, hipX, hipY, 17, 16, cShirt);
+          drawMuscleGlow(295, 222, 48, 12, 0, 0.5 + 0.45 * pulse);
+          drawLimb(shX, shY, handX, handY, 10, 7, cSkin);
+          drawLimb(hipX, hipY, footX, footY, 15, 8, cPants);
+          drawHead(shX - 24, shY - 14, -0.5);
+
+          drawBadge('LOMBAIRES COLLÉES AU TAPIS', 295, 135, '#10b981');
+          setCaption('Bras et jambes à 15 cm du sol • Zéro creux sous le dos');
+        }
+        else if (anim === 'ytw') {
+          // Vue de dessus sur tapis
+          const phase = phaseMode === '1' ? 0 : (phaseMode === '2' ? 2 : Math.floor((rawSec % 4.5) / 1.5));
+          const cx = 320, cy = 155;
+          drawLimb(cx, cy + 35, cx - 22, 240, 14, 9, cPants);
+          drawLimb(cx, cy + 35, cx + 22, 240, 14, 9, cPants);
+          ctx.fillStyle = cShirt;
+          ctx.beginPath(); ctx.roundRect(cx - 38, cy - 35, 76, 78, 18); ctx.fill();
+          drawMuscleGlow(cx, cy - 10, 28, 18, 0, phase === 2 ? 0.9 : 0.4);
+          drawHead(cx, cy - 54, -Math.PI / 2);
+
+          if (phase === 0) {
+            drawLimb(cx - 34, cy - 26, cx - 95, cy - 88, 10, 7, cSkin);
+            drawLimb(cx + 34, cy - 26, cx + 95, cy - 88, 10, 7, cSkin);
+            drawBadge('POSITION Y', 490, 90, '#3b82f6');
+            setCaption('1. Bras tendus en Y devant soi, pouces vers le plafond');
+          } else if (phase === 1) {
+            drawLimb(cx - 34, cy - 26, cx - 125, cy - 26, 10, 7, cSkin);
+            drawLimb(cx + 34, cy - 26, cx + 125, cy - 26, 10, 7, cSkin);
+            drawBadge('POSITION T', 490, 90, '#10b981');
+            setCaption('2. Bras écartés en T sur les côtés, omoplates serrées');
+          } else {
+            drawLimb(cx - 34, cy - 26, cx - 82, cy + 12, 10, 8, cSkin);
+            drawLimb(cx - 82, cy + 12, cx - 95, cy - 36, 8, 7, cSkin);
+            drawLimb(cx + 34, cy - 26, cx + 82, cy + 12, 10, 8, cSkin);
+            drawLimb(cx + 82, cy + 12, cx + 95, cy - 36, 8, 7, cSkin);
+            drawBadge('POSITION W (TIRAGE)', 490, 90, '#f59e0b');
+            setCaption('3. Tire les coudes vers les côtes en W pour fixer la posture');
+          }
+        }
+        else if (anim === 'vacuum') {
+          // Coupe anatomique du buste (profil)
+          const pull = t * 48;
+          ctx.fillStyle = '#1e293b';
+          ctx.strokeStyle = '#3b82f6';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(235, 35);
+          ctx.lineTo(365, 35);
+          ctx.lineTo(385, 115);
+          ctx.quadraticCurveTo(385 - pull, 185, 370, 265);
+          ctx.lineTo(240, 265);
+          ctx.quadraticCurveTo(225, 150, 235, 35);
+          ctx.fill();
+          ctx.stroke();
+
+          // Colonne vertébrale
+          ctx.strokeStyle = '#64748b';
+          ctx.setLineDash([8, 6]);
+          ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(255, 50); ctx.lineTo(255, 250); ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Transverse illuminé
+          drawMuscleGlow(350 - pull * 0.7, 185, 16, 48, 0, 0.25 + 0.75 * t);
+
+          if (t > 0.3) {
+            drawArrow(455, 185, 390 - pull * 0.7, 185, '#f59e0b');
+            drawBadge('NOMBRIL ASPIRÉ À FOND', 485, 145, '#10b981');
+            setCaption('2. Poumons vides : rentre le ventre au maximum (15 sec)');
+          } else {
+            drawArrow(395, 130, 465, 130, '#3b82f6');
+            drawBadge('EXPIRE 100 % DE L’AIR', 485, 100, '#3b82f6');
+            setCaption('1. Vide complètement tes poumons avant de rentrer le ventre');
+          }
+        }
+        else if (anim === 'squat') {
+          const footX = 315, footY = 242;
+          const kneeX = lerp(318, 372, t), kneeY = lerp(182, 188, t);
+          const hipX = lerp(312, 248, t), hipY = lerp(128, 192, t);
+          const shX = lerp(314, 305, t), shY = lerp(65, 112, t);
+
+          drawLimb(kneeX, kneeY, footX, footY, 13, 9, cPants);
+          drawLimb(hipX, hipY, kneeX, kneeY, 17, 13, cPants);
+          drawMuscleGlow((hipX + kneeX) / 2, (hipY + kneeY) / 2 - 6, 26, 11, 0, 0.25 + 0.75 * t);
+          drawMuscleGlow(hipX, hipY, 18, 14, 0, 0.25 + 0.75 * t);
+          drawLimb(hipX, hipY, shX, shY, 18, 21, cShirt);
+          drawLimb(shX, shY, shX + lerp(12, 72, t), shY + lerp(55, 8, t), 10, 7, cSkin);
+          drawHead(shX + 4, shY - 24, 0);
+
+          setCaption(t > 0.5 ? 'Hanches sous le niveau des genoux • Buste fier' : 'Pieds largeur d’épaules, poids sur les talons');
+        }
+        else if (anim === 'lunge') {
+          const fFootX = 375, fFootY = 242;
+          const bFootX = lerp(355, 205, t), bFootY = 242;
+          const hipX = lerp(360, 295, t), hipY = lerp(128, 176, t);
+          const fKneeX = lerp(365, 375, t), fKneeY = lerp(182, 178, t);
+          const bKneeX = lerp(360, 245, t), bKneeY = lerp(182, 232, t);
+          const shX = hipX + 4, shY = hipY - 64;
+
+          drawLimb(hipX, hipY, bKneeX, bKneeY, 15, 12, '#1e293b');
+          drawLimb(bKneeX, bKneeY, bFootX, bFootY, 12, 8, '#1e293b');
+          drawLimb(hipX, hipY, fKneeX, fKneeY, 17, 13, cPants);
+          drawLimb(fKneeX, fKneeY, fFootX, fFootY, 13, 9, cPants);
+          drawMuscleGlow((hipX + fKneeX) / 2, (hipY + fKneeY) / 2, 26, 11, 0, 0.25 + 0.75 * t);
+          drawLimb(hipX, hipY, shX, shY, 18, 20, cShirt);
+          drawHead(shX + 4, shY - 24, 0);
+
+          setCaption(t > 0.5 ? 'Genou arrière frôle le tapis • Angles à 90°' : 'Grand pas en arrière en gardant le buste droit');
+        }
+        else if (anim === 'climber') {
+          const handX = 465, handY = 242;
+          const shX = 452, shY = 122;
+          const hipX = 290, hipY = 180;
+          const ang = Math.atan2(shY - hipY, shX - hipX);
+
+          // Jambe A & B alternées
+          const kneeAX = lerp(210, 395, t), kneeAY = lerp(212, 186, t);
+          const footAX = lerp(125, 365, t), footAY = lerp(242, 212, t);
+          const kneeBX = lerp(395, 210, t), kneeBY = lerp(186, 212, t);
+          const footBX = lerp(365, 125, t), footBY = lerp(212, 242, t);
+
+          drawLimb(hipX, hipY, kneeBX, kneeBY, 14, 11, '#1e293b');
+          drawLimb(kneeBX, kneeBY, footBX, footBY, 11, 8, '#1e293b');
+          drawLimb(hipX, hipY, kneeAX, kneeAY, 16, 12, cPants);
+          drawLimb(kneeAX, kneeAY, footAX, footAY, 12, 8, cPants);
+
+          drawLimb(hipX, hipY, shX, shY, 17, 21, cShirt);
+          drawMuscleGlow(355, 165, 32, 11, ang, 0.65);
+          drawLimb(shX, shY, handX, handY, 11, 7, cSkin);
+          drawHead(shX + 34 * Math.cos(ang), shY + 34 * Math.sin(ang) - 4, ang + 0.3);
+
+          setCaption('Ramène lentement chaque genou vers la poitrine');
+        }
+        else if (anim === 'bridge') {
+          const shX = 190, shY = 232;
+          const footX = 415, footY = 242;
+          const kneeX = lerp(365, 385, t), kneeY = lerp(165, 152, t);
+          const hipX = lerp(310, 315, t), hipY = lerp(232, 164, t);
+
+          drawLimb(kneeX, kneeY, footX, footY, 13, 9, cPants);
+          drawLimb(hipX, hipY, kneeX, kneeY, 16, 13, cPants);
+          drawLimb(shX, shY, hipX, hipY, 20, 17, cShirt);
+          drawMuscleGlow(hipX, hipY + 4, 22, 14, 0, 0.25 + 0.75 * t);
+          drawHead(152, 224, -0.3);
+
+          drawArrow(315, 225, 315, 178, '#10b981');
+          setCaption(t > 0.5 ? 'Pousse dans les talons • Contraction fessiers 1s' : 'Allongé sur le dos, pieds à plat largeur bassin');
+        }
+        else if (anim === 'bicycle') {
+          const lowBackX = 285, lowBackY = 232;
+          const shX = 205, shY = 196;
+          // Alternance gauche / droite
+          const side = t; // 0 = jambe A pliée, 1 = jambe B pliée
+          const kneeAX = lerp(315, 465, side), kneeAY = lerp(162, 208, side);
+          const footAX = lerp(375, 525, side), footAY = lerp(155, 198, side);
+          const kneeBX = lerp(465, 315, side), kneeBY = lerp(208, 162, side);
+          const footBX = lerp(525, 375, side), footBY = lerp(198, 155, side);
+
+          drawLimb(lowBackX, lowBackY, kneeBX, kneeBY, 15, 11, '#1e293b');
+          drawLimb(kneeBX, kneeBY, footBX, footBY, 11, 8, '#1e293b');
+          drawLimb(lowBackX, lowBackY, kneeAX, kneeAY, 16, 12, cPants);
+          drawLimb(kneeAX, kneeAY, footAX, footAY, 12, 8, cPants);
+
+          drawLimb(shX, shY, lowBackX, lowBackY, 19, 17, cShirt);
+          drawMuscleGlow(250, 212, 32, 13, 0.3, 0.75);
+          const elbX = lerp(295, 245, side), elbY = lerp(166, 155, side);
+          drawLimb(shX, shY - 6, elbX, elbY, 9, 7, cSkin);
+          drawHead(shX - 24, shY - 12, -0.4);
+
+          setCaption('Rotation lente du buste : épaule vers genou opposé');
+        }
+        else if (anim === 'superman') {
+          const hipX = 285, hipY = 232;
+          const shX = lerp(395, 390, t), shY = lerp(228, 178, t);
+          const kneeX = lerp(185, 185, t), kneeY = lerp(234, 212, t);
+          const footX = lerp(105, 105, t), footY = lerp(236, 196, t);
+          const handX = lerp(485, 345, t), handY = lerp(234, 194, t);
+          const elbX = lerp(440, 325, t), elbY = lerp(230, 175, t);
+
+          drawLimb(hipX, hipY, kneeX, kneeY, 16, 12, cPants);
+          drawLimb(kneeX, kneeY, footX, footY, 12, 8, cPants);
+          drawLimb(hipX, hipY, shX, shY, 17, 20, cShirt);
+          drawMuscleGlow((hipX + shX) / 2, (hipY + shY) / 2 - 6, 36, 11, -0.3 * t, 0.25 + 0.75 * t);
+          drawLimb(shX, shY, elbX, elbY, 10, 8, cSkin);
+          drawLimb(elbX, elbY, handX, handY, 8, 7, cSkin);
+          drawHead(shX + 28, shY - 10 * t, -0.3 * t);
+
+          setCaption(t > 0.5 ? 'Poitrine décollée + Tirage des coudes aux côtes' : 'Allongé face au sol, bras tendus devant');
+        }
+        else if (anim === 'birddog') {
+          const shX = 415, shY = 148;
+          const hipX = 245, hipY = 148;
+          const handX = lerp(415, 535, t), handY = lerp(242, 146, t);
+          const kneeX = lerp(245, 155, t), kneeY = lerp(242, 150, t);
+          const footX = lerp(195, 85, t), footY = lerp(242, 148, t);
+
+          // Appuis fixes opposés
+          drawLimb(shX, shY, 415, 242, 10, 7, '#64748b');
+          drawLimb(hipX, hipY, 245, 242, 14, 11, '#1e293b');
+          drawLimb(245, 242, 195, 242, 11, 8, '#1e293b');
+
+          // Torse
+          drawLimb(hipX, hipY, shX, shY, 17, 20, cShirt);
+          drawMuscleGlow(330, 152, 42, 12, 0, 0.3 + 0.7 * t);
+
+          // Membres tendus
+          drawLimb(shX, shY, handX, handY, 10, 7, cSkin);
+          drawLimb(hipX, hipY, kneeX, kneeY, 15, 11, cPants);
+          drawLimb(kneeX, kneeY, footX, footY, 11, 8, cPants);
+          drawHead(shX + 32, shY - 8, 0);
+
+          setCaption(t > 0.5 ? 'Alignement horizontal • Pause 2 sec sans cambrer' : 'À quatre pattes, dos plat et abdos engagés');
+        }
+        else if (anim === 'chest_stretch') {
+          const cx = 310, cy = 155;
+          const rot = t * 0.45;
+          drawLimb(cx, cy + 35, cx - 18, 240, 14, 9, cPants);
+          drawLimb(cx, cy + 35, cx + 26, 236, 14, 9, cPants);
+          // Bras fixe au sol à 90°
+          drawLimb(cx - 32, cy - 22, cx - 135, cy - 22, 11, 7, cSkin);
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rot);
+          ctx.fillStyle = cShirt;
+          ctx.beginPath(); ctx.roundRect(-36, -34, 72, 74, 18); ctx.fill();
+          drawMuscleGlow(-18, -14, 20, 14, 0, 0.3 + 0.7 * t);
+          drawHead(0, -52, -Math.PI / 2);
+          ctx.restore();
+
+          drawArrow(335, 145, 375, 115, '#10b981');
+          setCaption('Bras fixe à 90° au sol • Pivote doucement le buste');
+        }
+        else if (anim === 'cobra') {
+          const hipX = 275, hipY = 232;
+          const footX = 115, footY = 238;
+          const shX = lerp(395, 425, t), shY = lerp(228, 122, t);
+          const handX = 435, handY = 242;
+          const elbX = lerp(375, 432, t), elbY = lerp(234, 182, t);
+
+          drawLimb(hipX, hipY, footX, footY, 16, 9, cPants);
+          drawLimb(hipX, hipY, shX, shY, 17, 20, cShirt);
+          drawMuscleGlow((hipX + shX) / 2 + 6, (hipY + shY) / 2 + 12, 34, 11, -0.7 * t, 0.3 + 0.7 * t);
+          drawLimb(shX, shY, elbX, elbY, 10, 8, cSkin);
+          drawLimb(elbX, elbY, handX, handY, 8, 7, cSkin);
+          drawHead(shX + 24, shY - 22, -0.5 * t);
+
+          setCaption('Bassin collé au tapis • Ouvre la cage thoracique');
+        }
+        else if (anim === 'wrist') {
+          const shift = lerp(-15, 42, t);
+          const shX = 405 + shift, shY = 148;
+          const hipX = 245 + shift, hipY = 152;
+          const handX = 415, handY = 242;
+          const kneeX = 245, kneeY = 242;
+
+          drawLimb(hipX, hipY, kneeX, kneeY, 15, 11, cPants);
+          drawLimb(kneeX, kneeY, 185, 242, 11, 8, cPants);
+          drawLimb(hipX, hipY, shX, shY, 17, 20, cShirt);
+          drawLimb(shX, shY, handX, handY, 10, 7, cSkin);
+          drawMuscleGlow(handX, handY - 6, 18, 12, 0, 0.4 + 0.6 * t);
+          drawHead(shX + 32, shY - 8, 0);
+
+          drawArrow(385, 105, 455, 105, '#f59e0b');
+          setCaption('Bascule doucement les épaules au-dessus des poignets');
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      requestAnimationFrame(renderFrame);
+
+      // =========================================================
+      // AUDIO BIP & CHRONOMETRE
+      // =========================================================
+      let audioCtx = null;
+      function beep(freq, duration) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.frequency.value = freq || 880;
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.15));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (duration || 0.15));
+        } catch (e) {}
+      }
+
+      let timerInterval = null;
+      let totalSeconds = 90;
+      let remainingSeconds = 90;
+      let isPaused = false;
+      let isRestTimer = false;
+
+      function updateTimerUI() {
+        const m = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+        const s = String(remainingSeconds % 60).padStart(2, '0');
+        document.getElementById('timer-display').textContent = m + ':' + s;
+        const pct = totalSeconds > 0 ? (remainingSeconds / totalSeconds) * 100 : 0;
+        const bar = document.getElementById('timer-bar');
+        bar.style.width = pct + '%';
+        bar.style.background = isRestTimer ? 'var(--orange)' : 'var(--green)';
+      }
+
+      function startTimer(sec, label, rest) {
+        clearInterval(timerInterval);
+        totalSeconds = sec;
+        remainingSeconds = sec;
+        isPaused = false;
+        isRestTimer = !!rest;
+        document.getElementById('btn-pause').textContent = '⏸ Pause';
+        const modeEl = document.getElementById('timer-mode');
+        modeEl.textContent = label;
+        modeEl.className = 'timer-mode' + (rest ? ' rest' : '');
+        beep(660, 0.1);
+        updateTimerUI();
+
+        timerInterval = setInterval(function() {
+          if (isPaused) return;
+          remainingSeconds--;
+          if (remainingSeconds <= 3 && remainingSeconds > 0) beep(600, 0.1);
+          if (remainingSeconds <= 0) {
+            remainingSeconds = 0;
+            updateTimerUI();
+            clearInterval(timerInterval);
+            beep(1046, 0.35);
+            modeEl.textContent = rest ? 'REPOS TERMINÉ — C’EST REPARTI !' : 'TEMPS ÉCOULÉ — BRAVO !';
+            return;
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+
+      function selectDay(idx) {
+        state.dayIdx = idx;
+        state.exIdx = 0;
+        state.round = 1;
+        clearInterval(timerInterval);
+        const session = PROGRAM[idx];
+        const firstEx = session.exercises[0];
+        totalSeconds = firstEx.sec > 0 ? firstEx.sec : session.restSec;
+        remainingSeconds = totalSeconds;
+        isRestTimer = firstEx.sec === 0;
+        document.getElementById('timer-mode').textContent = firstEx.sec > 0 ? 'PRÊT POUR L’EFFORT' : 'CHRONO DE REPOS';
+        document.getElementById('timer-mode').className = 'timer-mode' + (isRestTimer ? ' rest' : '');
+        updateTimerUI();
+        save();
+        renderWorkout();
+      }
+
+      function selectEx(idx) {
+        state.exIdx = idx;
+        clearInterval(timerInterval);
+        const session = PROGRAM[state.dayIdx];
+        const ex = session.exercises[idx];
+        totalSeconds = ex.sec > 0 ? ex.sec : session.restSec;
+        remainingSeconds = totalSeconds;
+        isRestTimer = ex.sec === 0;
+        document.getElementById('timer-mode').textContent = ex.sec > 0 ? 'DURÉE : ' + ex.sec + ' SEC' : 'CHRONO DE REPOS';
+        document.getElementById('timer-mode').className = 'timer-mode' + (isRestTimer ? ' rest' : '');
+        updateTimerUI();
+        save();
+        renderWorkout();
+      }
+
+      function renderWorkout() {
+        const pills = document.getElementById('day-pills');
+        pills.innerHTML = PROGRAM.map(function(p, i) {
+          const activeCls = i === state.dayIdx ? ' active' : '';
+          const doneCls = state.doneDays[i] ? ' done-day' : '';
+          return '<button type="button" class="day-pill' + activeCls + doneCls + '" data-action="select-day" data-idx="' + i + '">' + (state.doneDays[i] ? '✓ ' : '') + p.day + '</button>';
+        }).join('');
+
+        const doneCount = Object.values(state.doneDays).filter(Boolean).length;
+        document.getElementById('streak-badge').textContent = doneCount + ' / 7 séances';
+
+        const session = PROGRAM[state.dayIdx];
+        const ex = session.exercises[state.exIdx];
+
+        document.getElementById('w-title').textContent = session.title;
+        document.getElementById('w-meta').textContent = session.meta;
+        const btnDay = document.getElementById('btn-complete-day');
+        btnDay.textContent = state.doneDays[state.dayIdx] ? '✓ Validée' : 'Valider séance';
+        btnDay.style.color = state.doneDays[state.dayIdx] ? 'var(--green)' : '';
+
+        document.getElementById('ex-step').textContent = 'Exercice ' + (state.exIdx + 1) + ' / ' + session.exercises.length;
+        document.getElementById('round-display').textContent = state.round + ' / ' + session.rounds;
+        document.getElementById('ex-name').textContent = ex.name;
+        document.getElementById('ex-target').textContent = ex.target;
+        document.getElementById('muscle-target').textContent = ex.muscle;
+        document.getElementById('ex-tip').textContent = ex.tip;
+        document.getElementById('btn-start-ex').textContent = ex.sec > 0 ? '▶ Lancer ' + ex.sec + 's' : '▶ Repos ' + session.restSec + 's';
+
+        document.getElementById('btn-phase-auto').classList.toggle('active', phaseMode === 'auto');
+        document.getElementById('btn-phase-1').classList.toggle('active', phaseMode === '1');
+        document.getElementById('btn-phase-2').classList.toggle('active', phaseMode === '2');
+
+        const list = document.getElementById('ex-list');
+        list.innerHTML = session.exercises.map(function(item, i) {
+          const isDone = !!state.doneEx[state.dayIdx + '-' + i];
+          const isCurr = i === state.exIdx;
+          return '<div class="ex-item' + (isCurr ? ' current' : '') + (isDone ? ' completed' : '') + '" data-action="select-ex" data-idx="' + i + '">' +
+            '<div class="ex-item-left"><div class="ex-num">' + (isDone ? '✓' : (i + 1)) + '</div>' +
+            '<div><div class="ex-item-title">' + item.name + '</div><div class="ex-item-sub">' + item.target + '</div></div></div>' +
+            '<span style="color:var(--blue); font-size:0.8rem; font-weight:700; pointer-events:none;">' + (isCurr ? 'En cours' : 'Voir') + '</span></div>';
+        }).join('');
+      }
+
+      function renderNutrition() {
+        let kcal = 0, p = 0, c = 0, f = 0;
+        const container = document.getElementById('meals-container');
+        container.innerHTML = MEALS.map(function(m) {
+          const checked = !!state.meals[m.id];
+          if (checked) { kcal += m.kcal; p += m.p; c += m.c; f += m.f; }
+          return '<div class="meal-card' + (checked ? ' checked' : '') + '" data-action="toggle-meal" data-id="' + m.id + '">' +
+            '<div class="meal-head"><div class="meal-check">' + (checked ? '✓' : '') + '</div>' +
+            '<div><div class="meal-title">' + m.name + '</div><div class="meal-macros">' + m.macros + '</div></div></div>' +
+            '<ul class="meal-details">' + m.items.map(function(it) { return '<li>' + it + '</li>'; }).join('') + '</ul></div>';
+        }).join('');
+
+        document.getElementById('kcal-txt').textContent = kcal + ' / 2320';
+        document.getElementById('prot-txt').textContent = p + ' / 138g';
+        document.getElementById('carb-txt').textContent = c + ' / 292g';
+        document.getElementById('fat-txt').textContent = f + ' / 66.5g';
+
+        document.getElementById('kcal-bar').style.width = Math.min(100, (kcal / 2320) * 100) + '%';
+        document.getElementById('prot-bar').style.width = Math.min(100, (p / 138) * 100) + '%';
+        document.getElementById('carb-bar').style.width = Math.min(100, (c / 292) * 100) + '%';
+        document.getElementById('fat-bar').style.width = Math.min(100, (f / 66.5) * 100) + '%';
+      }
+
+      function renderLogs() {
+        document.getElementById('logs-body').innerHTML = state.logs.map(function(l, i) {
+          return '<tr><td>' + l.date + '</td><td><strong>' + l.w + '</strong> kg</td><td>' + l.waist + ' cm</td><td>' + l.p + '</td>' +
+            '<td><button type="button" class="btn-ghost btn-sm" data-action="del-log" data-idx="' + i + '">✕</button></td></tr>';
+        }).join('');
+      }
+
+      document.addEventListener('click', function(e) {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+
+        if (action === 'select-day') {
+          selectDay(Number(target.getAttribute('data-idx')));
+        } else if (action === 'select-ex') {
+          selectEx(Number(target.getAttribute('data-idx')));
+        } else if (action === 'set-phase') {
+          phaseMode = target.getAttribute('data-phase');
+          document.getElementById('btn-phase-auto').classList.toggle('active', phaseMode === 'auto');
+          document.getElementById('btn-phase-1').classList.toggle('active', phaseMode === '1');
+          document.getElementById('btn-phase-2').classList.toggle('active', phaseMode === '2');
+        } else if (action === 'toggle-day') {
+          state.doneDays[state.dayIdx] = !state.doneDays[state.dayIdx];
           save();
           renderWorkout();
-          beep(1046, 0.5);
-          alert('Séance terminée ! Excellent travail.');
+        } else if (action === 'round-minus') {
+          state.round = Math.max(1, state.round - 1);
+          save();
+          renderWorkout();
+        } else if (action === 'round-plus') {
+          const maxR = PROGRAM[state.dayIdx].rounds;
+          state.round = Math.min(maxR, state.round + 1);
+          save();
+          renderWorkout();
+        } else if (action === 'start-ex') {
+          const session = PROGRAM[state.dayIdx];
+          const ex = session.exercises[state.exIdx];
+          if (ex.sec > 0) startTimer(ex.sec, 'EFFORT : ' + ex.name.toUpperCase(), false);
+          else startTimer(session.restSec, 'REPOS ENTRE SÉRIES', true);
+        } else if (action === 'toggle-pause') {
+          isPaused = !isPaused;
+          target.textContent = isPaused ? '▶ Reprendre' : '⏸ Pause';
+        } else if (action === 'start-rest') {
+          const sec = Number(target.getAttribute('data-sec'));
+          startTimer(sec, 'REPOS (' + sec + ' SEC)', true);
+        } else if (action === 'prev-ex') {
+          if (state.exIdx > 0) selectEx(state.exIdx - 1);
+        } else if (action === 'next-ex') {
+          if (state.exIdx < PROGRAM[state.dayIdx].exercises.length - 1) selectEx(state.exIdx + 1);
+        } else if (action === 'finish-ex') {
+          const session = PROGRAM[state.dayIdx];
+          state.doneEx[state.dayIdx + '-' + state.exIdx] = true;
+          if (state.exIdx < session.exercises.length - 1) {
+            selectEx(state.exIdx + 1);
+            startTimer(20, 'TRANSITION EXERCICE SUIVANT', true);
+          } else if (state.round < session.rounds) {
+            state.round++;
+            state.exIdx = 0;
+            session.exercises.forEach(function(_, i) { delete state.doneEx[state.dayIdx + '-' + i]; });
+            save();
+            renderWorkout();
+            startTimer(session.restSec, 'FIN DU TOUR — REPOS (' + session.restSec + 'S)', true);
+          } else {
+            state.doneDays[state.dayIdx] = true;
+            save();
+            renderWorkout();
+            beep(1046, 0.4);
+          }
+        } else if (action === 'toggle-meal') {
+          const id = target.getAttribute('data-id');
+          state.meals[id] = !state.meals[id];
+          save();
+          renderNutrition();
+        } else if (action === 'reset-meals') {
+          state.meals = {};
+          save();
+          renderNutrition();
+        } else if (action === 'add-log') {
+          const w = document.getElementById('in-w').value;
+          const waist = document.getElementById('in-waist').value;
+          const p = document.getElementById('in-p').value;
+          if (!w && !waist && !p) return;
+          state.logs.unshift({
+            date: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }),
+            w: w || '-', waist: waist || '-', p: p || '-'
+          });
+          document.getElementById('in-w').value = '';
+          document.getElementById('in-waist').value = '';
+          document.getElementById('in-p').value = '';
+          save();
+          renderLogs();
+        } else if (action === 'del-log') {
+          state.logs.splice(Number(target.getAttribute('data-idx')), 1);
+          save();
+          renderLogs();
+        } else if (action === 'copy-md') {
+          let md = '| Date | Poids (kg) | Taille (cm) | Max Pompes |\n| :--- | :---: | :---: | :---: |\n';
+          state.logs.forEach(function(l) { md += '| ' + l.date + ' | ' + l.w + ' | ' + l.waist + ' | ' + l.p + ' |\n'; });
+          if (navigator.clipboard) navigator.clipboard.writeText(md);
+          target.textContent = '✓ Copié !';
+          setTimeout(function() { target.textContent = 'Copier MD'; }, 1500);
+        } else if (action === 'switch-tab') {
+          const tab = target.getAttribute('data-tab');
+          document.querySelectorAll('.tab-content').forEach(function(el) { el.classList.remove('active'); });
+          document.querySelectorAll('.nav-btn').forEach(function(el) { el.classList.remove('active'); });
+          document.getElementById('tab-' + tab).classList.add('active');
+          target.classList.add('active');
         }
-      }
-    }
-
-    function changeRound(delta) {
-      const max = PROGRAM[state.dayIdx].rounds;
-      state.round = Math.max(1, Math.min(max, state.round + delta));
-      save();
-      renderWorkout();
-    }
-
-    function toggleDayDone() {
-      state.doneDays[state.dayIdx] = !state.doneDays[state.dayIdx];
-      save();
-      renderWorkout();
-    }
-
-    function renderWorkout() {
-      // Pills jours
-      const pills = document.getElementById('day-pills');
-      pills.innerHTML = PROGRAM.map((p, i) => `
-        <button class="day-pill ${i === state.dayIdx ? 'active' : ''} ${state.doneDays[i] ? 'done-day' : ''}" onclick="selectDay(${i})">
-          ${state.doneDays[i] ? '✓ ' : ''}${p.day}
-        </button>
-      `).join('');
-
-      // Badge global
-      const doneCount = Object.values(state.doneDays).filter(Boolean).length;
-      document.getElementById('streak-badge').textContent = `${doneCount} / 7 séances`;
-
-      const session = PROGRAM[state.dayIdx];
-      const ex = session.exercises[state.exIdx];
-
-      document.getElementById('w-title').textContent = session.title;
-      document.getElementById('w-meta').textContent = session.meta;
-      document.getElementById('btn-complete-day').textContent = state.doneDays[state.dayIdx] ? '✓ Validée' : 'Valider séance';
-      document.getElementById('btn-complete-day').style.color = state.doneDays[state.dayIdx] ? 'var(--green)' : '';
-
-      document.getElementById('ex-step').textContent = `Exercice ${state.exIdx + 1} / ${session.exercises.length}`;
-      document.getElementById('round-display').textContent = `${state.round} / ${session.rounds}`;
-      document.getElementById('ex-name').textContent = ex.name;
-      document.getElementById('ex-target').textContent = ex.target;
-      document.getElementById('ex-tip').textContent = ex.tip;
-      document.getElementById('btn-start-ex').textContent = ex.sec > 0 ? `▶ Lancer ${ex.sec}s` : `▶ Repos ${session.restSec}s`;
-
-      // Liste
-      const list = document.getElementById('ex-list');
-      list.innerHTML = session.exercises.map((item, i) => {
-        const isDone = !!state.doneEx[`${state.dayIdx}-${i}`];
-        const isCurr = i === state.exIdx;
-        return `
-          <div class="ex-item ${isCurr ? 'current' : ''} ${isDone ? 'completed' : ''}" onclick="selectEx(${i})">
-            <div class="ex-item-left">
-              <div class="ex-num">${isDone ? '✓' : i + 1}</div>
-              <div>
-                <div class="ex-item-title">${item.name}</div>
-                <div class="ex-item-sub">${item.target}</div>
-              </div>
-            </div>
-            <span style="color:var(--blue); font-size:0.8rem; font-weight:700;">${isCurr ? 'En cours' : 'Voir'}</span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // Nutrition
-    function toggleMeal(id) {
-      state.meals[id] = !state.meals[id];
-      save();
-      renderNutrition();
-    }
-
-    function resetMeals() {
-      state.meals = {};
-      save();
-      renderNutrition();
-    }
-
-    function renderNutrition() {
-      let kcal = 0, p = 0, c = 0, f = 0;
-      const container = document.getElementById('meals-container');
-      container.innerHTML = MEALS.map(m => {
-        const checked = !!state.meals[m.id];
-        if (checked) { kcal += m.kcal; p += m.p; c += m.c; f += m.f; }
-        return `
-          <div class="meal-card">
-            <div class="meal-head" onclick="toggleMeal('${m.id}')">
-              <div class="meal-left">
-                <input type="checkbox" ${checked ? 'checked' : ''} onclick="event.stopPropagation(); toggleMeal('${m.id}')">
-                <div>
-                  <div class="meal-title" style="${checked ? 'text-decoration:line-through; color:var(--muted);' : ''}">${m.name}</div>
-                  <div class="meal-macros">${m.macros}</div>
-                </div>
-              </div>
-            </div>
-            <ul class="meal-details">${m.items.map(it => `<li>${it}</li>`).join('')}</ul>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('kcal-txt').textContent = `${kcal} / 2320`;
-      document.getElementById('prot-txt').textContent = `${p} / 138g`;
-      document.getElementById('carb-txt').textContent = `${c} / 292g`;
-      document.getElementById('fat-txt').textContent = `${f} / 66.5g`;
-
-      document.getElementById('kcal-bar').style.width = Math.min(100, (kcal / 2320) * 100) + '%';
-      document.getElementById('prot-bar').style.width = Math.min(100, (p / 138) * 100) + '%';
-      document.getElementById('carb-bar').style.width = Math.min(100, (c / 292) * 100) + '%';
-      document.getElementById('fat-bar').style.width = Math.min(100, (f / 66.5) * 100) + '%';
-    }
-
-    // Logs
-    function addLog() {
-      const w = document.getElementById('in-w').value;
-      const waist = document.getElementById('in-waist').value;
-      const p = document.getElementById('in-p').value;
-      if (!w && !waist && !p) return;
-      state.logs.unshift({
-        date: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }),
-        w: w || '-', waist: waist || '-', p: p || '-'
       });
-      document.getElementById('in-w').value = '';
-      document.getElementById('in-waist').value = '';
-      document.getElementById('in-p').value = '';
-      save();
+
+      selectDay(state.dayIdx);
+      renderNutrition();
       renderLogs();
-    }
-
-    function delLog(idx) {
-      state.logs.splice(idx, 1);
-      save();
-      renderLogs();
-    }
-
-    function copyMarkdown() {
-      let md = "| Date | Poids (kg) | Taille (cm) | Max Pompes |\n| :--- | :---: | :---: | :---: |\n";
-      state.logs.forEach(l => { md += `| ${l.date} | ${l.w} | ${l.waist} | ${l.p} |\n`; });
-      navigator.clipboard.writeText(md);
-      alert("Tableau copié pour ton README GitHub !");
-    }
-
-    function renderLogs() {
-      document.getElementById('logs-body').innerHTML = state.logs.map((l, i) => `
-        <tr>
-          <td>${l.date}</td>
-          <td><strong>${l.w}</strong> kg</td>
-          <td>${l.waist} cm</td>
-          <td>${l.p}</td>
-          <td><button class="btn-ghost btn-sm" onclick="delLog(${i})">✕</button></td>
-        </tr>
-      `).join('');
-    }
-
-    // Tabs
-    function switchTab(name, btn) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById('tab-' + name).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    // Init
-    selectDay(state.dayIdx);
-    renderNutrition();
-    renderLogs();
+    })();
   </script>
 </body>
 </html>
